@@ -28,9 +28,10 @@ These resources help locate candidate terms:
 
 | Resource | What to look for |
 |---|---|
-| [W3C standards and specifications](https://www.w3.org/TR/) | Published vocabularies such as DCAT for dataset descriptions and PROV-O for provenance; check each document's status |
+| [W3C standards and specifications](https://www.w3.org/TR/) | Published vocabularies such as DCAT for dataset descriptions, PROV-O for provenance and SOSA/SSN for observations; check each document's status |
 | Community specifications and de facto standards | Models used by relevant research communities, repositories or collaborators; follow their term IRIs to the publisher's documentation |
 | [Linked Open Vocabularies (LOV)](https://lov.linkeddata.es/) | Vocabulary and term records, with links to definitions and publishers |
+| Terminology services, such as the [TIB Terminology Service](https://terminology.tib.eu/ts), [OLS](https://www.ebi.ac.uk/ols4/) and [OntoPortal](https://ontoportal.org/) portals | Ontologies from many research fields, with term search across them |
 | [Schema.org](https://schema.org/docs/schemas.html) | Broad terms for describing things such as people, organisations, datasets and products on the Web |
 
 A controlled vocabulary may also supply individual concepts to use as values, such as a language or material identifier.
