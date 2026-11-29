@@ -191,4 +191,6 @@ Repeat the command for the other paths, using `Accept: text/html` and `-o retrie
 
 Upload `retrieved.ttl` to askwol to review the published RDF, checking that its namespace resolves. If a request fails, use the recorded redirect destination to locate whether the problem is in the w3id rule or the hosted file. For your own publication, regenerate the documentation after correcting the RDF and republish the affected files. Repeat the affected checks once any file or redirect corrections are deployed.
 
-After your own publication passes these checks, share its ontology IRI with the research community and, where suitable, submit it to a relevant vocabulary catalogue.
+## Make your ontology findable
+
+After your own publication passes these checks, share its ontology IRI with the research community. Researchers also search registries and terminology services for ontologies and terms to reuse. Registering your ontology with the services relevant to your community makes it findable there, as FAIR principle F4 recommends: “(meta)data are registered or indexed in a searchable resource”. {cite}`wilkinson2016fair` [LOV](https://lov.linkeddata.es/) indexes vocabularies published as Linked Data. The [TIB Terminology Service](https://terminology.tib.eu/ts), [OLS](https://www.ebi.ac.uk/ols4/) and [OntoPortal](https://ontoportal.org/) portals such as [MatPortal](https://matportal.org/) and [EarthPortal](https://earthportal.eu/) serve research communities. Follow each service's submission process, and check that it shows your current release.
