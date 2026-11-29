@@ -16,11 +16,11 @@ Our research team can now use the bicycle ontology to compare inventory records.
 
 The [askwol publication guide](https://askwol.net/guide) provides the reference explanations and application commands for this walkthrough. GitHub Pages hosts the course's published [ontology definitions in Turtle](https://tdcc-nes.github.io/ontology-training/main/bicycle-ontology.ttl) and [pyLODE documentation](https://w3id.org/bicycle-ontology/). w3id redirects the ontology and term IRIs in the course's `https://w3id.org/bicycle-ontology/` namespace to these files.
 
-During the taught session, we prepare and review the RDF and documentation locally, then check Web access using the course's published example. Publishing your own ontology is follow-up work: w3id activation requires external review and deployment. [w3id review process](https://docs.w3id.org/guides/create-an-id#_8-after-it-is-merged)
+In this chapter, we prepare and review the RDF and documentation locally, then check Web access using the course's published example. Publishing your own ontology is follow-up work: w3id activation requires external review and deployment. [w3id review process](https://docs.w3id.org/guides/create-an-id#_8-after-it-is-merged)
 
 ## Metadata and licence
 
-Save a copy of the {download}`bicycle reference ontology <../data/bicycle-ontology.ttl>` as `bicycle-ontology.ttl`. We use this completed reference rather than `bike-logical.ttl` because it keeps the reusable definitions separate from the example records and includes publication metadata. Its ontology header already records a title, description, creators, publisher, dates, licence and version. Use the guide's [metadata](https://askwol.net/guide#metadata) and [licence](https://askwol.net/guide#license) sections when reviewing these values.
+Save a copy of the {download}`supplied bicycle ontology <../data/bicycle-ontology.ttl>` as `bicycle-ontology.ttl`. We use this completed reference rather than `bike-logical.ttl` because it keeps the reusable definitions separate from the example records and includes publication metadata. Its ontology header already records a title, description, creators, publisher, dates, licence and version. Use the guide's [metadata](https://askwol.net/guide#metadata) and [licence](https://askwol.net/guide#license) sections when reviewing these values.
 
 Retain the original attribution and CC BY 4.0 licence for this example. If you adapt it, record your contribution and update the description and modification date to reflect your changes.
 
@@ -56,7 +56,7 @@ Before publishing, check that the ontology and term IRIs are spelled correctly a
 
 Open [askwol](https://askwol.net/) and upload the prepared `bicycle-ontology.ttl` to review its contents before generating documentation. Follow the guide links beside individual findings as you review the report, and record which findings you resolve and the reasons for retaining any deliberate modelling or documentation choices.
 
-The reference ontology provides English and Dutch labels. A language consistency finding on a new term can identify a missing translation.
+The supplied ontology provides English and Dutch labels. A language consistency finding on a new term can identify a missing translation.
 
 Because askwol also checks whether namespaces resolve on the Web, a warning for your new namespace is expected until its w3id redirects are live. Investigate findings about existing external vocabularies now, and recheck your new namespace after deployment.
 
@@ -96,7 +96,7 @@ The {ref}`cheat sheet <owl-cheat-declarations>` gives the declaration, annotatio
 
 ## Publish RDF and documentation
 
-To publish your own ontology after the taught session, you need a GitHub account and permission to publish a public repository. Replace `YOUR-OWNER` below with the repository owner's GitHub username or organisation name.
+To publish your own ontology after completing this course, you need a GitHub account and permission to publish a public repository. Replace `YOUR-OWNER` below with the repository owner's GitHub username or organisation name.
 
 ### Host the files
 
@@ -165,7 +165,7 @@ Use w3id's [testing instructions](https://docs.w3id.org/guides/testing) before s
 
 ## Check Web access
 
-During the taught session, use the course's published ontology for these checks. After your own redirects are live, repeat them with your project IRIs and hosting addresses.
+In this chapter, use the course's published ontology for these checks. After your own redirects are live, repeat them with your project IRIs and hosting addresses.
 
 Open `https://w3id.org/bicycle-ontology/` and `https://w3id.org/bicycle-ontology/def/Bicycle` in a browser. Each should lead to the documentation. Follow term links on the page and check that you can find the corresponding definitions.
 
@@ -177,7 +177,7 @@ Run:
 curl -L -D headers.txt -H "Accept: text/turtle" -o retrieved.ttl "https://w3id.org/bicycle-ontology/def/Bicycle"
 ```
 
-`-L` follows redirects, `-D` saves response headers, `-H` requests Turtle and `-o` saves the response body. Open `headers.txt` and `retrieved.ttl` in a text editor. The expected responses are:
+`-L` follows redirects, `-D` saves response headers, `-H` sets the `Accept` header, which states the requested format, and `-o` saves the response body. Open `headers.txt` and `retrieved.ttl` in a text editor. Each response in `headers.txt` begins with its status: `303` redirects to another address, and `200` returns the content, with its format given as `content-type`. The expected responses are:
 
 | Requested IRI | Accept header | Redirect destination | Final response |
 |---|---|---|---|
@@ -194,8 +194,8 @@ Upload `retrieved.ttl` to askwol to review the published RDF, checking that its 
 
 ## Make your ontology findable
 
-After your own publication passes these checks, share its ontology IRI with the research community. Researchers also search registries and terminology services for ontologies and terms to reuse. Registering your ontology with the services relevant to your community makes it findable there, as FAIR principle F4 recommends: “(meta)data are registered or indexed in a searchable resource”. {cite}`wilkinson2016fair` [LOV](https://lov.linkeddata.es/) indexes vocabularies published as Linked Data. The [TIB Terminology Service](https://terminology.tib.eu/ts), [OLS](https://www.ebi.ac.uk/ols4/) and [OntoPortal](https://ontoportal.org/) portals such as [BioPortal](https://bioportal.bioontology.org/), [EarthPortal](https://earthportal.eu/) and [MatPortal](https://matportal.org/) serve research communities. Follow each service's submission process, and check that it shows your current release.
+After your own publication passes these checks, share its ontology IRI with the research community. Researchers also search registries and terminology services for ontologies and terms to reuse. Registering your ontology with the services relevant to your community makes it findable there, as FAIR principle F4 recommends: “(meta)data are registered or indexed in a searchable resource”. {cite}`wilkinson2016fair` [Linked Open Vocabularies (LOV)](https://lov.linkeddata.es/) indexes vocabularies published as Linked Data. The [TIB Terminology Service](https://terminology.tib.eu/ts), [Ontology Lookup Service (OLS)](https://www.ebi.ac.uk/ols4/) and [OntoPortal](https://ontoportal.org/) portals such as [BioPortal](https://bioportal.bioontology.org/), [EarthPortal](https://earthportal.eu/) and [MatPortal](https://matportal.org/) serve research communities. Follow each service's submission process, and check that it shows your current release.
 
 ## Make your ontology citable
 
-A `CITATION.cff` file in the root of your ontology's repository states how to cite it: GitHub shows it as *Cite this repository*, with APA and BibTeX formats. Record the ontology's title, authors, version, release date and IRI, and update the version with each release; the [CFF initializer](https://citation-file-format.github.io/cff-initializer-javascript/) form creates the file. [GitHub citation files](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-citation-files) Some projects, such as the Gene Ontology and EMMO, archive each release in [Zenodo](https://zenodo.org/), which assigns it a DOI. Many ontology projects also publish a description paper. The purpose, competency questions, design decisions and checks recorded in earlier chapters provide much of its content. Ask users to cite the paper together with the release they used.
+A `CITATION.cff` file in the root of your ontology's repository states how to cite it: GitHub shows it as *Cite this repository*, with APA and BibTeX formats. Record the ontology's title, authors, version, release date and IRI, and update the version with each release; the [CFF initializer](https://citation-file-format.github.io/cff-initializer-javascript/) form creates the file. [GitHub citation files](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-citation-files) Some projects, such as the Gene Ontology and the Elementary Multiperspective Material Ontology (EMMO), archive each release in [Zenodo](https://zenodo.org/), which assigns it a DOI. Many ontology projects also publish a description paper. The purpose, competency questions, design decisions and checks recorded in earlier chapters provide much of its content. Ask users to cite the paper together with the release they used.

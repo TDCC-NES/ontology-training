@@ -285,7 +285,7 @@ Save the report using its **Turtle** download link. The RDF report records `sh:c
 (ontology-shacl-check)=
 ### Check an ontology requirement
 
-To check an ontology documentation requirement, switch to the {download}`bicycle reference ontology <../data/bicycle-ontology.ttl>` as **Input Data**: for this check, the Bicycle class must have a label. Replace the shapes with:
+To check an ontology documentation requirement, switch to the {download}`supplied bicycle ontology <../data/bicycle-ontology.ttl>` as **Input Data**: for this check, the Bicycle class must have a label. Replace the shapes with:
 
 ```turtle
 @prefix def: <https://w3id.org/bicycle-ontology/def/> .

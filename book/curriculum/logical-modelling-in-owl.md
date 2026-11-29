@@ -22,7 +22,7 @@ The {ref}`file guide <course-example-files>` summarises the roles of the working
 
 :::{dropdown} Course files and extended bicycle reference example
 
-The walkthroughs use the smaller working files listed below. The extended reference ontology brings together the bicycle hierarchy, component relationships and steel-frame definitions, with separate fictional data illustrating their use.
+The walkthroughs use the smaller working files listed below. The supplied bicycle ontology brings together the bicycle hierarchy, component relationships and steel-frame definitions, with separate fictional data illustrating their use.
 
 (course-example-files)=
 ## Files and opening instructions
@@ -34,7 +34,7 @@ The walkthroughs use the smaller working files listed below. The extended refere
 | {download}`bicycle-inventory.ttl <../data/bicycle-inventory.ttl>` | The three inventory records used in chapters 5–6, kept separate from the definitions. |
 | Your `inventory-data.ttl` | Chapter 6's conversion output; contains the same record triples as `bicycle-inventory.ttl`. |
 | {download}`bicycle-ontology.ttl <../data/bicycle-ontology.ttl>` | Reference definitions and publication metadata, version `1.0.0`; used for ontology validation in chapter 6 and publication in chapter 7. |
-| {download}`bicycle-example-data.ttl <../data/bicycle-example-data.ttl>` | Extended fictional bicycle and component records; imports the reference ontology. |
+| {download}`bicycle-example-data.ttl <../data/bicycle-example-data.ttl>` | Extended fictional bicycle and component records; imports the supplied bicycle ontology. |
 | {download}`catalog-v001.xml <../data/catalog-v001.xml>` | Maps imports to local files. Keep it beside the Turtle files so Protégé can load them without a Web request. |
 
 Open `bicycle-example-data.ttl` in Protégé to explore the records with the ontology. Opening `bicycle-ontology.ttl` shows the reusable definitions.

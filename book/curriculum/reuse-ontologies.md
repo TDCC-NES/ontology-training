@@ -1,7 +1,5 @@
 # Reuse ontologies
 
-The bicycle inventory already uses our own classes and properties. We will compare them with existing terms and choose a combination for exchanging inventory records with another project.
-
 :::{admonition} Learning objectives
 :class: note
 
@@ -15,6 +13,8 @@ By the end of this chapter, you will be able to:
 - Choose a reuse or mapping approach and explain its consequences.
 - Explain how a SHACL information model combines reused and newly defined classes and properties.
 :::
+
+The bicycle inventory already uses our own classes and properties. We will compare them with existing terms and choose a combination for exchanging inventory records with another project.
 
 ## Why reuse?
 
@@ -167,7 +167,7 @@ To add an import to a working ontology, use **+** beside **Direct imports** in *
 
 An import provides the axioms needed for these inferences, while keeping the files separate. The chosen reasoner must support those axioms. Record which versions produced the expected results, and review updates to an imported ontology before adopting them.
 
-When only part of an ontology is relevant, a project can extract an *ontology module*: selected terms and supporting axioms from the source ontology. The module retains the source term IRIs and can be imported separately. The extraction method determines which relationships and logical consequences are preserved. ROBOT's locality-based methods preserve logical consequences for the selected vocabulary. Its MIREOT method extracts a selected hierarchy. Record the source version and extraction method so the module can be reviewed and updated. [Ontology module extraction](https://robot.obolibrary.org/extract)
+When only part of an ontology is relevant, a project can extract an *ontology module*: selected terms and supporting axioms from the source ontology. The module retains the source term IRIs and can be imported separately. The extraction method determines which relationships and logical consequences are preserved. The ROBOT application provides methods that preserve the logical consequences for the selected terms, and a method that extracts only a selected hierarchy. Record the source version and extraction method so the module can be reviewed and updated. [Ontology module extraction](https://robot.obolibrary.org/extract)
 
 Axioms that work separately can produce unintended classifications or contradictions when combined through imports and mappings. The {ref}`reasoning checks <owl-reasoning>` and {ref}`competency-question tests <competency-question-tests>` let us compare the combined model's inferences and answers with the expected results for representative records. [Combined axioms through imports](https://www.w3.org/TR/owl2-syntax/#Imports)
 
@@ -191,7 +191,7 @@ Extension axioms describe local terms, so their consequences concern only resour
 
 ## Align classes and properties
 
-*Alignment* records a relationship between terms, including newly defined local classes or properties and terms in other ontologies. The Bicycle–Vehicle axiom above is both an extension and an alignment: it expresses a local distinction and relates it to an external class.
+*Alignment*, also called ontology mapping, records a relationship between terms, including newly defined local classes or properties and terms in other ontologies. The Bicycle–Vehicle axiom above is both an extension and an alignment: it expresses a local distinction and relates it to an external class.
 
 Subclass and subproperty axioms can express a narrower meaning; `owl:equivalentClass` and `owl:equivalentProperty` express equivalence in both directions. Equivalent classes have the same members. Equivalent properties have the same subject–object pairs. [OWL equivalence](https://www.w3.org/TR/owl2-primer/#Classes.2C_Properties.2C_and_Individuals_.E2.80.93_And_Basic_Modeling_With_Them)
 
@@ -262,6 +262,6 @@ shape:FrameDescription a sh:NodeShape ;
 
 Here, each `sh:path` names the property used for a field, following the notation introduced in {ref}`chapter 2 <shacl-basics>`. On the `hasFrame` field, `sh:class def:Frame` sets the expected type of the linked resource. The `sh:node shape:FrameDescription` statement uses the frame shape to describe that resource's fields. This connects the bicycle and frame record structures. [Linked shapes](https://www.w3.org/TR/shacl/#NodeConstraintComponent)
 
-The classes and properties retain the meanings defined in their ontologies; the shapes specify their use in this inventory. This gives the project a common record structure built from reused and locally defined terms. Changes to that structure require maintaining the profile and the applications that use it. Kadaster uses a similar distinction between reusable knowledge and an organisation-specific SHACL information model. [Kadaster's modelling approach, section 4](https://ceur-ws.org/Vol-2977/paper3.pdf)
+The classes and properties retain the meanings defined in their ontologies; the shapes specify their use in this inventory. This gives the project a common record structure built from reused and locally defined terms. Changes to that structure require maintaining the profile and the applications that use it. The Dutch Land Registry (Kadaster) uses a similar distinction between reusable knowledge and an organisation-specific SHACL information model. [Kadaster's modelling approach, section 4](https://ceur-ws.org/Vol-2977/paper3.pdf)
 
 A profile can use external terms directly alongside local extensions and alignments. Review the statements and their inferences with domain experts. Test records that should match and records that should remain outside the match to identify mappings that are too broad. Add each mapping's direction to the {ref}`decision record <reuse-decision-record>` for later maintainers.

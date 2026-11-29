@@ -9,9 +9,9 @@ This training is for researchers, PhD candidates, and research support staff (fo
 
 No prior experience with ontologies, RDF, OWL, the Semantic Web or programming is required. You do not need a use case of your own to get started: a shared running example is used throughout.
 
-For the practical chapters, you need a computer with a Web browser, a plain-text editor and permission to install applications. Check the setup instructions for the {doc}`Protégé walkthrough <curriculum/build-your-ontology-in-owl>`, {ref}`data conversion <rmlmapper-setup>` and {ref}`documentation generation <owl-ontology-structure>` before starting those chapters.
+For the practical chapters, you need a computer with a Web browser, a plain-text editor and permission to install applications. Chapters 6 and 7 run supplied commands in a terminal, with instructions for each step. Check the setup instructions for the {doc}`Protégé walkthrough <curriculum/build-your-ontology-in-owl>`, {ref}`data conversion <rmlmapper-setup>` and {ref}`documentation generation <owl-ontology-structure>` before starting those chapters.
 
-## What you'll learn
+## What you will learn
 
 By the end of this training, you will be able to:
 
