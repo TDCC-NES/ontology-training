@@ -77,7 +77,7 @@ Record which required meanings the combination covers, what each ontology contri
 
 Use the remaining gaps to decide which meanings need new definitions. Then decide how the chosen terms will form project records. New term definitions can be used alongside reused terms in the same records. {cite}`noy2001ontology`
 
-Reuse an existing term when its meaning and consequences fit the research need. A more specific meaning can justify a new subclass or subproperty of a suitable broader term. When none of the assessed terms expresses the required meaning, request a term from an appropriate ontology's maintainers or define a local term with a documented reason.
+Reuse an existing term when its meaning and consequences fit the research need. A more specific meaning can justify a new subclass or subproperty of a suitable broader term. When none of the assessed terms expresses the required meaning, request a term from an appropriate ontology's maintainers, so that other projects can reuse it too. A local term with a documented reason can fill the gap while the request is pending or if it is declined. [Term requests](https://oboacademy.github.io/obook/howto/term-request/)
 
 Publish new terms and logical statements in an existing project ontology when they fit its scope. A separate ontology can be appropriate when the terms serve a different purpose or need separate maintenance. Our bicycle ontology, for example, groups local classes, frame relationships and steel-frame definitions into a reusable model. If the assessed models describe the domain in a way that does not fit the research purpose, a project can develop its own model while reusing suitable external terms. {cite}`noy2001ontology`
 
@@ -85,14 +85,14 @@ A project-specific information model specifies how the terms form records: which
 
 The flowchart summarises the decision for an individual term:
 
-<div role="img" aria-label="Assess a candidate term's meaning and use. Reuse its IRI or consider a justified alignment if it fits; extend it if the required meaning is more specific. If it does not fit, assess another candidate or create a new term. Review and test the decision.">
+<div role="img" aria-label="Assess a candidate term's meaning and use. Reuse its IRI or consider a justified alignment if it fits; extend it if the required meaning is more specific. If it does not fit, assess another candidate, or request or create a new term. Review and test the decision.">
 
 ```mermaid
 flowchart TD
     A["Assess a candidate term"] --> B{"Fits the intended meaning and use?"}
     B -->|Yes| C["Reuse its IRI<br/>or align a local term"]
     B -->|More specific meaning needed| D["Consider a subclass or subproperty"]
-    B -->|No| E["Assess another candidate or create a term"]
+    B -->|No| E["Assess another candidate,<br/>or request or create a term"]
     C --> F["Review and test the decision"]
     D --> F
     E --> F
