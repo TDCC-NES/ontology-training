@@ -79,7 +79,7 @@ The reasoner also infers F001 isComponentOf B001 and B001 hasPart Tube001. B001 
 
 Every internally defined class and property has a definition. Labels use English and Dutch; definitions use English. Dates use `xsd:date`; the version string is untagged.
 
-The model follows the course conventions and the [Ask Wol publishing guide](https://askwol.net/guide). It uses the `https://w3id.org/bicycle-ontology/` namespace. The supplied catalog resolves imports of the ontology and example data locally.
+The model follows the course conventions and the [askwol publication guide](https://askwol.net/guide). It uses the `https://w3id.org/bicycle-ontology/` namespace. The supplied catalog resolves imports of the ontology and example data locally.
 
 The non-transitive hasComponent property stays separate from transitive hasPart, so that the optional cardinality examples can count distinct components while following the [OWL 2 DL global restrictions](https://www.w3.org/TR/owl2-syntax/#Global_Restrictions_on_Axioms_in_OWL_2_DL).
 :::
