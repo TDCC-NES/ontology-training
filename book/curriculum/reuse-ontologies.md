@@ -201,6 +201,8 @@ Equating these properties would make every `schema:color` assertion also a `def:
 
 For individuals, `owl:sameAs` asserts that two IRIs identify the same thing, as with B001 and C17. An identity claim needs justification: similar names or related concepts alone do not establish identity.
 
+To share mappings with other projects, record them in an [SSSOM](https://mapping-commons.github.io/sssom/) mapping set: each mapping states its subject, predicate and object, with metadata such as its justification and author. Its predicates include the OWL axioms above and SKOS matches, such as `skos:closeMatch`, for similar terms where equivalence would be too strong. [Mapping predicates](https://mapping-commons.github.io/sssom/dev/mapping-predicates/)
+
 (reuse-information-model)=
 ## Combine terms in a SHACL information model
 
