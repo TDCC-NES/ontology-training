@@ -138,6 +138,8 @@ Direct reuse avoids maintaining a local term for the same meaning. It also makes
 
 For values drawn from controlled vocabularies, a selected term's IRI can be the object of an appropriate relationship, while its label serves for display. Reusing that IRI connects records even when their display labels use different languages. [Reusing vocabularies](https://www.w3.org/TR/dwbp/#ReuseVocabularies)
 
+*Reconciliation* matches text values in source data, such as material names, to IRIs in a vocabulary or knowledge base. Applications such as [OpenRefine](https://openrefine.org/docs/manual/reconciling) propose candidate matches, for example from Wikidata; domain experts review them before the IRIs are used. [Data Carpentry's reconciliation lesson](https://datacarpentry.github.io/OpenRefine-ecology-lesson/06-reconciliation.html)
+
 (owl-imports)=
 An `owl:imports` statement brings another ontology's axioms into reasoning, including those of its imports. Using its term IRIs alone does not import their defining axioms. An import can refer to a particular version using its version IRI. [Ontology imports](https://www.w3.org/TR/owl2-syntax/#Imports)
 
