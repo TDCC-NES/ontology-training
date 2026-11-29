@@ -171,7 +171,7 @@ Once the sample matches, check records with other materials and missing values b
 (competency-question-tests)=
 ### Test competency questions against expected answers
 
-The {ref}`frame-material query from Chapter 2 <sparql-basics>` tests the competency question from Chapter 3 against the converted inventory. The question, query, data and ontology versions, inference settings and expected answers together form a repeatable check of the ontology's coverage. {cite}`noy2001ontology,gruninger1995methodology`
+The {ref}`frame-material query from chapter 2 <sparql-basics>` tests the competency question from chapter 3 against the converted inventory. The question, query, data and ontology versions, inference settings and expected answers together form a repeatable check of the ontology's coverage. {cite}`noy2001ontology,gruninger1995methodology`
 
 The source records establish the expected answers independently of the query:
 
@@ -184,7 +184,7 @@ The source records establish the expected answers independently of the query:
 (query-inventory)=
 ### Load and query the data in Protégé
 
-Use Protégé from Chapter 4 to query the small inventory:
+Use Protégé from chapter 4 to query the small inventory:
 
 1. Choose **File > Open** and open `inventory-data.ttl` or the supplied `bicycle-inventory.ttl` in a separate Protégé window, keeping the chapter 5 working ontology separate.
 2. Enable **Window > Tabs > SPARQL Query** and select the tab. If it is absent from the **Tabs** menu, install **SPARQL Query** through **File > Check for plugins**, restart Protégé and reopen the data file.
@@ -201,7 +201,7 @@ Repeat the comparison after relevant changes, and record the reason for any chan
 (load-and-query-the-data-in-a-triple-store)=
 :::{dropdown} Query in a triple store (optional)
 
-To query the inventory in a {ref}`triple store introduced in Chapter 2 <triple-stores>`, obtain your team's dataset and query-editor addresses. For a local installation, follow the setup instructions linked there first.
+To query the inventory in a {ref}`triple store introduced in chapter 2 <triple-stores>`, obtain your team's dataset and query-editor addresses. For a local installation, follow the setup instructions linked there first.
 
 1. Select or create a dataset in a triple store available to your team.
 2. Load or index `inventory-data.ttl` or the supplied `bicycle-inventory.ttl` so its statements are available in the dataset's *default graph*, which the query searches.
@@ -219,7 +219,7 @@ A triple store can derive inferences when the relevant ontology axioms are loade
 
 :::{dropdown} Test inferred answers (optional)
 
-For the vehicle-classification question from Chapter 3, use the same inventory and run:
+For the vehicle-classification question from chapter 3, use the same inventory and run:
 
 ```sparql
 PREFIX def: <https://w3id.org/bicycle-ontology/def/>
@@ -242,7 +242,7 @@ B001, B002 and B003 should now match through the Bicycle-to-Vehicle subclass sta
 
 ### Agree the requirements
 
-Extend the {ref}`material check from Chapter 2 <shacl-basics>` to the three inventory records. The team also wants recorded material names to use language-tagged text, so add a datatype requirement: `rdf:langString`.
+Extend the {ref}`material check from chapter 2 <shacl-basics>` to the three inventory records. The team also wants recorded material names to use language-tagged text, so add a datatype requirement: `rdf:langString`.
 
 This completeness requirement is a choice for this check. F003 can have a material that has not been recorded; the shape will flag the missing recorded value.
 

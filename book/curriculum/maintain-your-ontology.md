@@ -34,7 +34,7 @@ A contact address or issue tracker gives researchers a way to report unclear ter
 
 A named successor needs the source files, release history, outstanding requests and access to hosting and redirects to continue maintenance after a handover.
 
-If active maintenance ends, a notice and the last release date on the landing page let users know the ontology's status. Keeping releases and term descriptions accessible through their IRIs, using an archive if needed, lets researchers interpret earlier data. [OBO ontology statuses](https://obofoundry.org/docs/OntologyStatus.html), [W3C preservation guidance](https://www.w3.org/TR/dwbp/#DataPreservation)
+If active maintenance ends, a notice and the last release date on the landing page let users know the ontology's status. Keeping releases and term descriptions accessible through their IRIs, using an archive if needed, lets researchers interpret earlier data. [OBO ontology statuses](https://obofoundry.org/docs/OntologyStatus.html), [W3C preservation guidance](https://www.w3.org/TR/dwbp/#dataPreservation)
 
 ### Review change requests
 

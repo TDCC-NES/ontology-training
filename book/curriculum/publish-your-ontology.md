@@ -9,6 +9,7 @@ By the end of this chapter, you will be able to:
 - Assess askwol findings and check generated documentation against the ontology's RDF.
 - Prepare RDF and documentation for publication using stable Web identifiers.
 - Check that ontology and term IRIs retrieve the intended RDF and documentation.
+- Describe how to make a published ontology findable and citable.
 :::
 
 Our research team can now use the bicycle ontology to compare inventory records. We will prepare it for publication so other researchers can inspect its definitions and reuse its terms.

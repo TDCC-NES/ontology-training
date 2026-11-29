@@ -88,9 +88,9 @@ An ontology defines classes such as Bicycle and properties such as “has compon
 
 RDF is *flexible*: researchers can extend a graph with new properties and relationships as research needs develop. [RDF data model](https://www.w3.org/RDF/)
 
-Using the same IRI for the same resource connects descriptions across datasets, even when their structures differ. For example, one dataset can link B001 to F001 while another records F001's material. When the graphs are combined, the shared IRI `https://w3id.org/bicycle-ontology/id/F001` connects these statements at the same node. [Combining RDF graphs](https://www.w3.org/TR/rdf11-concepts/#section-multigraph)
+Using the same IRI for the same resource connects descriptions across datasets, even when their structures differ. For example, one dataset can link B001 to F001 while another records F001's material. When the graphs are combined, the shared IRI `https://w3id.org/bicycle-ontology/id/F001` connects these statements at the same node. [Combining RDF graphs](https://www.w3.org/TR/rdf11-concepts/#managing-graphs)
 
-`http://w3id.org/bicycle-ontology/id/F001` and `https://w3id.org/bicycle-ontology/id/F001` are different IRIs. A browser may follow a redirect between them. Queries match IRIs exactly, so using one can miss data recorded with the other. [IRI comparison](https://www.w3.org/TR/rdf11-concepts/#section-IRIs), [SPARQL matching](https://www.w3.org/TR/sparql11-query/#BasicGraphPatternMatching)
+`http://w3id.org/bicycle-ontology/id/F001` and `https://w3id.org/bicycle-ontology/id/F001` are different IRIs. A browser may follow a redirect between them. Queries match IRIs exactly, so using one can miss data recorded with the other. [IRI comparison](https://www.w3.org/TR/rdf11-concepts/#section-IRIs), [SPARQL matching](https://www.w3.org/TR/sparql11-query/#BGPsparql)
 
 ## The data-centric approach
 
@@ -98,7 +98,7 @@ An inventory application and an analysis application can reuse the same bicycle 
 
 ## Serialisation: Turtle and other formats
 
-*Serialisation* represents an RDF graph in a format for storage or exchange. Turtle, JSON-LD, RDF/XML and N-Triples are RDF serialisation formats: they can represent the same graph using different syntax. [RDF serialisation formats](https://www.w3.org/TR/rdf11-primer/#section-syntax)
+*Serialisation* represents an RDF graph in a format for storage or exchange. Turtle, JSON-LD, RDF/XML and N-Triples are RDF serialisation formats: they can represent the same graph using different syntax. [RDF serialisation formats](https://www.w3.org/TR/rdf11-primer/#section-graph-syntax)
 
 We use *Turtle* for the course examples because its compact syntax makes RDF statements easier to read, edit and check. RDF/XML is an alternative when an application or publishing workflow requires it. [Turtle specification](https://www.w3.org/TR/turtle/)
 

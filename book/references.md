@@ -39,7 +39,7 @@ The training uses RDF 1.1, OWL 2 and SPARQL 1.1. Start with the primers; consult
 |---|---|
 | [RDF 1.1 Turtle](https://www.w3.org/TR/turtle/) | Compact graph syntax used in the training's `.ttl` files |
 | [RDF/XML](https://www.w3.org/TR/rdf-syntax-grammar/) | XML syntax for RDF graphs |
-| [JSON-LD 1.1](https://www.w3.org/TR/json-ld11/) | JSON-based linked data |
+| [JSON-LD 1.1](https://www.w3.org/TR/json-ld11/) | JSON-based Linked Data |
 | [N-Triples](https://www.w3.org/TR/n-triples/) | Line-based graph syntax |
 | [TriG](https://www.w3.org/TR/trig/) | Turtle-style dataset syntax, including named graphs |
 | [N-Quads](https://www.w3.org/TR/n-quads/) | Line-based dataset syntax |
@@ -49,7 +49,7 @@ The training uses RDF 1.1, OWL 2 and SPARQL 1.1. Start with the primers; consult
 
 | Reference | Use it for |
 |---|---|
-| [Cool URIs for the Semantic Web](https://www.w3.org/TR/cooluris/) | Choosing identifiers that can be looked up on the web |
+| [Cool URIs for the Semantic Web](https://www.w3.org/TR/cooluris/) | Choosing identifiers that can be looked up on the Web |
 | [Best Practice Recipes for Publishing RDF Vocabularies](https://www.w3.org/TR/swbp-vocab-pub/) | Publishing ontologies and vocabularies |
 | [Data on the Web Best Practices](https://www.w3.org/TR/dwbp/) | Identifiers, documentation, licensing and versioning |
 

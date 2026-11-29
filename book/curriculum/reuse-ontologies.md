@@ -227,7 +227,7 @@ id:F001 a def:Frame ;
     def:hasMaterial "steel"@en .
 ```
 
-The identifier property records the inventory code as text; the resource still uses its shared IRI. [Dublin Core identifier](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/#http://purl.org/dc/terms/identifier)
+The identifier property records the inventory code as text; the resource still uses its shared IRI. [Dublin Core identifier](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/#identifier)
 
 For this project, a bicycle description has one inventory identifier, at least one colour and one frame link. A frame's material is optional and uses language-tagged text when recorded. `BicycleDescription` and `FrameDescription` are *node shapes* that group the fields of bicycles and frames. Each `sh:property [ ... ]` block describes one field using an unnamed property shape, a blank node. If other projects may need to deactivate or adapt a field, give its shape an IRI instead. `sh:maxCount 1` allows at most one value for that field. [SHACL shapes](https://www.w3.org/TR/shacl/#shapes), [Deactivating shapes](https://www.w3.org/TR/shacl/#deactivated)
 
