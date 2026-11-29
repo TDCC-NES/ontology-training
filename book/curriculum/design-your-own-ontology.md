@@ -67,17 +67,17 @@ A short shared description of the purpose, intended users and scope helps the re
 
 ## Develop competency questions
 
-A *competency question* states something the ontology, together with relevant data, should help answer. Writing these questions is one way to make the purpose and scope more precise: each question helps identify what the model needs to represent and provides a way to check its coverage. {cite}`gruninger1995methodology,noy2001ontology`
+A *competency question* states something the ontology, together with relevant data, should help answer. Writing these questions is one way to make the purpose and scope more precise: each question helps identify what the model needs to represent and provides a way to check its coverage. {cite}`gruninger1995methodology,noy2001ontology` These questions come from domain experts and intended users: they know what their research needs to find out from the data and can confirm the expected answers. {cite}`suarezfigueroa2009requirements`
 
 ### Using competency questions
 
-For the frame-material use case, one competency question is:
+For the frame-material use case, one of the research team's competency questions is:
 
 > Which bicycles have a frame recorded as steel?
 
 To support this question, the model needs to represent bicycles, frames, the relationship between them and frame material. This refines our initial scope. The data needs to identify the particular bicycles and frames and record each frame's material. The expected result is a list of bicycle identifiers.
 
-This wording identifies the relevant component. Asking about “bicycles made of steel” would leave it unclear whether the frame, wheels or another part determines the selection. Recording the intended result alongside the question helps make that requirement precise. {cite}`suarezfigueroa2009requirements`
+Specific wording makes a question testable. This wording identifies the relevant component. Asking about “bicycles made of steel” would leave it unclear whether the frame, wheels or another part determines the selection. Recording the intended result alongside the question helps make that requirement precise. {cite}`suarezfigueroa2009requirements`
 
 Competency questions can also concern information inferred from the model. For example, “Which recorded objects can be classified as vehicles?” can include objects recorded as bicycles when the ontology states that every Bicycle is a Vehicle. We keep this classification from our example. {cite}`gruninger1995methodology,w3c2012owl2primer`
 
@@ -85,7 +85,7 @@ Checking the frame-material question against our representative records can reve
 
 ### Developing questions over time
 
-You can also begin with a use case, representative records or an initial sketch, and develop questions as the intended use becomes clearer. Early modelling can focus on agreeing the important concepts when detailed questions would be too specific. An initial set of questions can be small and grow with discussion. {cite}`uschold1995methodology,noy2001ontology`
+You can also begin with a use case, representative records or an initial sketch, and develop questions as the intended use becomes clearer. Until specific questions can be formulated, early modelling can focus on agreeing the important concepts. An initial set of questions can be small and grow with discussion. {cite}`uschold1995methodology,noy2001ontology`
 
 For research aimed at future reuse, this means agreeing which main characteristics and relationships to cover while specific research questions are still emerging. {cite}`uschold1995methodology` Here, we retain the bicycle's colour for broader inventory reuse, although it is not needed to select records by frame material. Linked Data can also support combinations across research fields that the data's publishers did not anticipate. {cite}`bernerslee2004connectingsciences` Competency questions provide examples for checking coverage; they do not need to anticipate every future use.
 
