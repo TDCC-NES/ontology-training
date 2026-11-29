@@ -15,7 +15,7 @@ We will describe B001 and its frame F001 in OWL, using the classes and propertie
 
 The walkthrough focuses on the part of our sketch that describes frames and their materials; the reference example also includes colour and the other inventory records.
 
-You can write Turtle directly in a text editor or use [Protégé](https://protege.stanford.edu/) or another ontology editor. You can also use AI assistance to draft and revise the ontology.
+You can write Turtle directly in a text editor or use [Protégé](https://protege.stanford.edu/) or another ontology editor. You can also use AI assistance to draft and revise the ontology. Check drafted content as you would a colleague's draft: read the statements aloud, confirm that each reused IRI exists in its source vocabulary and review definitions with domain experts. An evaluation of AI-drafted ontologies found common mistakes, such as properties with several domains or ranges, which all apply to every use. [AI-drafted ontologies](https://arxiv.org/abs/2503.05388)
 
 The walkthrough below uses Protégé as one example. If you prefer a text editor, use the {ref}`Turtle example at the end of this chapter <owl-turtle-example>` as a reference.
 
