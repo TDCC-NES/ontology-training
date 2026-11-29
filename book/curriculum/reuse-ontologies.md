@@ -36,7 +36,7 @@ These resources help locate candidate terms:
 
 A controlled vocabulary may also supply individual concepts to use as values, such as a language or material identifier.
 
-For measurements, [QUDT](https://www.qudt.org/pages/QUDToverviewPage.html) and the [Ontology of units of Measure (OM)](https://github.com/HajoRijgersberg/OM) provide models and vocabularies for quantities and units. The {ref}`massKg example <owl-data-ranges>` fixes the unit as kilograms. Recording each numeric value with its unit explicitly supports combining measurements from sources that use different units.
+For measurements, [QUDT](https://www.qudt.org/pages/QUDToverviewPage.html) and the [Ontology of units of Measure (OM)](https://github.com/HajoRijgersberg/OM) provide models and vocabularies for quantities and units. The {ref}`massKg example <owl-data-ranges>` fixes the unit as kilograms. Measurements from sources that use different units can be combined when each numeric value is recorded with its unit.
 
 ## Assess existing ontologies and terms
 
@@ -70,7 +70,7 @@ Suppose a collaborating project expects Dublin Core's `dcterms:identifier` for i
 
 All three combinations cover these meanings. We choose the third for this exchange because it uses both property IRIs expected by the collaborator. Without that requirement, one of the two-vocabulary options may be sufficient.
 
-Check how the models fit together: their assumptions, levels of detail, property directions, units and representation of values. Where their coverage overlaps, choose which terms to use and assess any alignments needed. The {ref}`reasoning checks <owl-reasoning>` and {ref}`competency-question tests <competency-question-tests>` help review the combined model's consequences and answers. [Integrating reused ontologies](https://arxiv.org/html/2011.12599v1)
+Check how the models fit together: their assumptions, levels of detail, property directions, units and representation of values. Where their coverage overlaps, choose which terms to use and assess any alignments needed. [Integrating reused ontologies](https://arxiv.org/html/2011.12599v1)
 
 Record which required meanings the combination covers, what each ontology contributes, and any gaps or unresolved connections.
 
@@ -103,7 +103,7 @@ flowchart TD
 
 If one ontology fits the central concepts and research purpose, it can serve as a *reference ontology*: the main model you reuse and extend, adding suitable terms from other models where needed. {cite}`noy2001ontology` For example, the W3C's [Organization Ontology (ORG)](https://www.w3.org/TR/vocab-org/) provides a core model for organisations that projects can extend with their own distinctions.
 
-An *upper-level ontology* provides very general categories, such as objects, events, roles and relations, that domain ontologies can specialise. Its use can stop at modelling: UFO's distinctions, for example between kinds and roles, guide conceptual models in the OntoUML language, and [gUFO](https://nemo-ufes.github.io/gufo/) implements a subset in OWL when needed. [gist](https://github.com/semanticarts/gist) is designed for import, with about 100 everyday concepts such as person, organisation and agreement. Other upper-level ontologies include [BFO](https://basic-formal-ontology.org/) and [DOLCE](https://www.loa.istc.cnr.it/dolce/overview.html). Aligning with an upper-level ontology supports principled modelling decisions and interoperability with ontologies aligned to it, but takes effort to learn. [Using upper-level ontologies, section 6.1.3](https://people.cs.uct.ac.za/~mkeet/files/OEbook.pdf)
+An *upper-level ontology* provides very general categories, such as objects, events, roles and relations, that domain ontologies can specialise. Its use can stop at modelling: UFO's distinctions, for example between kinds and roles, guide conceptual models in the OntoUML language, and [gUFO](https://nemo-ufes.github.io/gufo/) implements a subset in OWL when needed. [gist](https://github.com/semanticarts/gist) is designed for import, with about 100 everyday concepts such as person, organisation and agreement. Other upper-level ontologies include [BFO](https://basic-formal-ontology.org/) and [DOLCE](https://www.loa.istc.cnr.it/dolce/overview.html). Aligning with an upper-level ontology guides modelling decisions and connects your ontology with others aligned to it, but takes effort to learn. [Using upper-level ontologies, section 6.1.3](https://people.cs.uct.ac.za/~mkeet/files/OEbook.pdf)
 
 An *ontology design pattern* captures a reusable solution to a recurring modelling problem. The optional {ref}`role-assignment example in chapter 5 <owl-roles-context>` follows such a pattern: an individual connects an organisation, its role, the project and the relevant period. A pattern can provide existing classes and properties to reuse, or a structure to adapt to a research domain. Check that its assumptions fit the research need and that it supports the expected inferences. [Pattern reuse](https://arxiv.org/html/2011.12599v1)
 
@@ -137,7 +137,7 @@ id:B001 a schema:Vehicle ;
 
 The shared IRI for B001 lets us combine this description with the bicycle inventory. The statements say that B001 is a Vehicle and has the colour blue. Our frame relationships provide the detail needed for the frame-material question.
 
-Direct reuse avoids maintaining a local term for the same meaning. It also makes your data depend on the external definition and its maintenance. Using the publisher's exact IRI, including its HTTP or HTTPS scheme, connects the data to that term; a different spelling gives a different IRI, which can prevent queries from matching the data.
+Direct reuse avoids maintaining a local term for the same meaning. It also makes your data depend on the external definition and its maintenance. Use the publisher's exact IRI, including its HTTP or HTTPS scheme, so that your data connects to that term and queries for it match.
 
 For values drawn from controlled vocabularies, a selected term's IRI can be the object of an appropriate relationship, while its label serves for display. Reusing that IRI connects records even when their display labels use different languages. [Reusing vocabularies](https://www.w3.org/TR/dwbp/#ReuseVocabularies)
 
@@ -195,7 +195,7 @@ Extension axioms describe local terms, so their consequences concern only resour
 
 Subclass and subproperty axioms can express a narrower meaning; `owl:equivalentClass` and `owl:equivalentProperty` express equivalence in both directions. Equivalent classes have the same members. Equivalent properties have the same subject–object pairs. [OWL equivalence](https://www.w3.org/TR/owl2-primer/#Classes.2C_Properties.2C_and_Individuals_.E2.80.93_And_Basic_Modeling_With_Them)
 
-Alignment lets projects retain their own terms while making their relationships explicit. Choose the direction and strength of a mapping by checking its inferences. With subclass reasoning, the Bicycle–Vehicle mapping includes Bicycles in queries for Schema.org Vehicles. Equating these classes would also classify every Schema.org Vehicle as a Bicycle.
+With alignment, projects keep their own terms and state how they relate. Choose the direction and strength of a mapping by checking its inferences. With subclass reasoning, the Bicycle–Vehicle mapping includes Bicycles in queries for Schema.org Vehicles. Equating these classes would also classify every Schema.org Vehicle as a Bicycle.
 
 Use equivalence only when that relationship holds across the intended uses of both terms. Our `hasColour` records colour using language-tagged text; Schema.org's `color` describes a product's colour as text. A component can also be a product, and Schema.org permits properties on additional types. [Schema.org data model](https://schema.org/docs/datamodel.html)
 

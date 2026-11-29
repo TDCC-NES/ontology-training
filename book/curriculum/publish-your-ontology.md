@@ -67,7 +67,14 @@ Use the {ref}`checks from chapter 6 <choose-the-right-check>` to review changes 
 
 Local generation requires [Python 3.12 or newer](https://www.python.org/downloads/). Open a terminal and use `cd` to select the folder containing `bicycle-ontology.ttl`, as in the {ref}`conversion setup <rmlmapper-setup>`.
 
-On macOS/Linux, use the environment creation and activation commands in the guide's [setup instructions](https://askwol.net/guide#documentation). On Windows PowerShell, use:
+Create and activate a Python environment. On macOS/Linux, use:
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+On Windows PowerShell, use:
 
 ```powershell
 python -m venv .venv

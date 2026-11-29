@@ -34,15 +34,15 @@ A contact address or issue tracker gives researchers a way to report unclear ter
 
 A named successor needs the source files, release history, outstanding requests and access to hosting and redirects to continue maintenance after a handover.
 
-If active maintenance ends, a notice and the last release date on the landing page let users know the ontology's status. Keeping releases and term descriptions accessible through their IRIs, using an archive if needed, lets researchers interpret earlier data. [OBO ontology statuses](https://obofoundry.org/docs/OntologyStatus.html), [W3C preservation guidance](https://www.w3.org/TR/dwbp/#dataPreservation)
+If active maintenance ends, a notice and the last release date on the landing page let users know the ontology's status. Keep releases and term descriptions available at their IRIs, in an archive if needed, so that researchers can still interpret earlier data. [OBO ontology statuses](https://obofoundry.org/docs/OntologyStatus.html), [W3C preservation guidance](https://www.w3.org/TR/dwbp/#dataPreservation)
 
 ### Review change requests
 
-Following the {ref}`iterative workflow <ontology-development-workflow>`, a change request connects a research need and representative record to the affected terms and proposed change. Recording the decision and its reason lets later maintainers see why the change was accepted or rejected.
+Following the {ref}`iterative workflow <ontology-development-workflow>`, a change request connects a research need and representative record to the affected terms and proposed change. Record the decision and its reason, so that later maintainers can see why the change was accepted or rejected.
 
 In the GitHub repository introduced in {doc}`chapter 7 <publish-your-ontology>`, an *issue* can record the request, discussion and decision. A linked *pull request* proposes the file changes for review, including results from the {ref}`chapter 6 checks <choose-the-right-check>`. After approval, changes can be included in a release. [Linking issues and pull requests](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue)
 
-Similar labels may name different relationships, or one property may express several. Reviewing definitions and actual statements with domain experts helps establish which terms to retain, clarify, combine or separate.
+Similar labels may name different relationships, or one property may express several. Review the definitions and actual statements with domain experts to decide which terms to retain, clarify, combine or separate.
 
 For example, adding material composition extends the bicycle ontology's scope. The decision depends on the research need, the terms available for reuse and the effects on existing records.
 
@@ -63,13 +63,13 @@ A fixed release IRI identifies which definitions were used. An IRI containing `l
 
 ### Assess compatibility
 
-Common maintenance changes include adding terms, improving labels and definitions, revising hierarchies and logical statements, and retiring terms. [Examples from QUDT's release history](https://github.com/qudt/qudt-public-repo/releases/tag/v3.5.3) A revised class definition can change inferred classifications and the answers to queries that use those inferences, even when the recorded data stays the same. These effects matter when comparing results obtained with different ontology releases.
+Common maintenance changes include adding terms, improving labels and definitions, revising hierarchies and logical statements, and retiring terms. [Examples from QUDT's release history](https://github.com/qudt/qudt-public-repo/releases/tag/v3.5.3) A revised class definition can change inferred classifications and the answers to queries that use those inferences, even when the recorded data stays the same. Results obtained with different ontology releases can therefore differ.
 
-As in chapter 5, classifying one component as both Frame and Wheel contradicts their disjointness. Repeating the {ref}`chapter 6 checks <choose-the-right-check>` on earlier and new records can reveal changes to classifications or query answers. Reasons recorded alongside revised expected results help later reviewers understand which changes were intended.
+As in chapter 5, classifying one component as both Frame and Wheel contradicts their disjointness. Repeating the {ref}`chapter 6 checks <choose-the-right-check>` on earlier and new records can reveal changes to classifications or query answers. Record the reasons for revised expected results, so that later reviewers know which changes were intended.
 
 With version-independent term IRIs, a term's IRI stays the same when correcting its label or clarifying its meaning, so existing data continues to refer to the same term. A substantial change to what it refers to calls for a new term and IRI, preserving the meaning of the earlier descriptions. [Term-stability guidance](https://obofoundry.org/principles/fp-019-term-stability.html)
 
-The annotation `owl:deprecated true` marks a term as retired. A note alongside it explains why and links to any suggested replacements. Keeping the IRI and description available lets researchers interpret earlier data; migration instructions explain how to update existing data and queries. [OWL deprecation](https://www.w3.org/TR/owl2-syntax/#Annotation_Properties)
+The annotation `owl:deprecated true` marks a term as retired. A note alongside it explains why and links to any suggested replacements. Keep the retired term's IRI and description available for interpreting earlier data, and add migration instructions for updating data and queries. [OWL deprecation](https://www.w3.org/TR/owl2-syntax/#Annotation_Properties)
 
 ### Prepare a release
 

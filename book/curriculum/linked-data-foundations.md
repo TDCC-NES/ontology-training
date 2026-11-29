@@ -178,7 +178,7 @@ The data graph can also be an ontology: a shape could check that its classes hav
 
 Our Turtle file already expresses RDF. Publishing the graph as Linked Data also involves making its resource IRIs *dereferenceable*: looking one up retrieves a description of what it identifies. A Web page (a *landing page*) provides a readable description for people; RDF provides it for applications. The description of B001 can link to F001, whose description gives the frame's material; links can also lead to other datasets. [Cool URIs](https://www.w3.org/TR/cooluris/#semweb)
 
-Class and property IRIs work the same way: `def:Bicycle` can lead to its label and relationship to Vehicle. New terms need published descriptions. Existing terms retain their exact IRIs, including `http:` in the `rdfs:` namespace, so the data continues to identify those terms. [Publishing vocabularies and ontologies](https://www.w3.org/TR/swbp-vocab-pub/#requirements)
+Class and property IRIs work the same way: `def:Bicycle` can lead to its label and relationship to Vehicle. New terms need published descriptions, while existing terms keep their exact IRIs, including `http:` in the `rdfs:` namespace, so that the data continues to identify them. [Publishing vocabularies and ontologies](https://www.w3.org/TR/swbp-vocab-pub/#requirements)
 
 *Persistent identifiers (PIDs)* are managed to remain usable when descriptions move to another Web address. {cite}`w3c2017dwbp` For example, [w3id](https://w3id.org/) provides stable IRIs under `https://w3id.org/` that redirect to your published descriptions. When the descriptions move, changing the redirect destinations keeps the IRIs usable.
 

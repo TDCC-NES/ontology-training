@@ -81,5 +81,5 @@ Every internally defined class and property has a definition. Labels use English
 
 The model follows the course conventions and the [Ask Wol publishing guide](https://askwol.net/guide). It uses the `https://w3id.org/bicycle-ontology/` namespace. The supplied catalog resolves imports of the ontology and example data locally.
 
-The non-transitive hasComponent property stays separate from transitive hasPart. This lets the optional cardinality examples count distinct components while following the [OWL 2 DL global restrictions](https://www.w3.org/TR/owl2-syntax/#Global_Restrictions_on_Axioms_in_OWL_2_DL).
+The non-transitive hasComponent property stays separate from transitive hasPart, so that the optional cardinality examples can count distinct components while following the [OWL 2 DL global restrictions](https://www.w3.org/TR/owl2-syntax/#Global_Restrictions_on_Axioms_in_OWL_2_DL).
 :::

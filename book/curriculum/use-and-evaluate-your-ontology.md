@@ -40,7 +40,7 @@ We will apply the supplied mapping to the three inventory records and inspect th
 
 ### Check the source data
 
-Source-data checks can uncover missing or duplicate identifiers, incorrect links between records, inconsistent material names and differences in datatypes or units before designing the conversion. For example, `steel` and `Steel` may refer to the same material; an agreed output value allows those records to match. Keeping the original data and a record of changes lets the team check how the source was prepared.
+Source-data checks can uncover missing or duplicate identifiers, incorrect links between records, inconsistent material names and differences in datatypes or units before designing the conversion. For example, `steel` and `Steel` may refer to the same material; an agreed output value allows those records to match. Keep the original data and a record of changes, so that the team can check how the source was prepared.
 
 For our records, “Not recorded” marks a missing material value. Leaving that value absent in RDF, as for F003, preserves the distinction between a material name and missing information.
 
@@ -311,4 +311,4 @@ For the inventory, F003's finding identifies a gap in the source information tha
 
 Replacing F001's `"steel"@en` with `"aluminium"@en` would satisfy both material conditions for that frame while disagreeing with our source record. The {ref}`source comparison above <rdf-conversion-checks>` and expected steel-frame answer would expose that difference. Together, the checks help locate the cause in the model, source data, mapping, query or validation requirements before changes are made. Make each correction where its cause lies, rather than in the generated RDF, which the next conversion would overwrite. If others maintain the data or mapping, report the problem to them. [Mapping refinement, section 2](https://biblio.ugent.be/publication/8030828/file/8048533.pdf), [Feedback to publishers](https://www.w3.org/TR/dwbp/#ProvideFeedbackToPublisher)
 
-The source data, mapping where used, ontology, queries, expected answers, shapes and reports, with their versions or dates, form a record that allows the checks to be repeated. Repeating the affected checks on earlier examples and new records reveals the effects of a revision. Changes to OWL axioms can affect consistency and inferred conclusions, making reasoning part of that review.
+Keep the source data, mapping where used, ontology, queries, expected answers, shapes and reports, with their versions or dates, so that the checks can be repeated. Repeating the affected checks on earlier examples and new records reveals the effects of a revision. Changes to OWL axioms can affect consistency and inferred conclusions, so include reasoning in that review.

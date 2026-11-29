@@ -67,7 +67,7 @@ Research groups often describe different aspects of the same things and choose i
 
 ### Working with incomplete information
 
-OWL makes the *open-world assumption (OWA)*: a statement can be true even when it has not been recorded or inferred. An inventory might describe F001 without recording its material. That omission does not imply that the frame is not steel; our inventory can supply the missing material. This lets research groups contribute complementary descriptions and extend their knowledge as new findings become available. {cite}`w3c2012owl2primer` [Distributed descriptions in OWL](https://www.w3.org/TR/owl-guide/#StructureOfOntologies)
+OWL makes the *open-world assumption (OWA)*: a statement can be true even when it has not been recorded or inferred. An inventory might describe F001 without recording its material. That omission does not imply that the frame is not steel; our inventory can supply the missing material. Research groups can therefore contribute complementary descriptions and extend their knowledge as new findings become available. {cite}`w3c2012owl2primer` [Distributed descriptions in OWL](https://www.w3.org/TR/owl-guide/#StructureOfOntologies)
 
 ### Linking different identifiers
 

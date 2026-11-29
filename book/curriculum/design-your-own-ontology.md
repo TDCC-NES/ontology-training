@@ -79,7 +79,7 @@ For the frame-material use case, one of the research team's competency questions
 
 To support this question, the model needs to represent bicycles, frames, the relationship between them and frame material. This refines our initial scope. The data needs to identify the particular bicycles and frames and record each frame's material. The expected result is a list of bicycle identifiers.
 
-Specific wording makes a question testable. This wording identifies the relevant component. Asking about “bicycles made of steel” would leave it unclear whether the frame, wheels or another part determines the selection. Recording the intended result alongside the question helps make that requirement precise. {cite}`suarezfigueroa2009requirements`
+Specific wording makes a question testable. This wording identifies the relevant component. Asking about “bicycles made of steel” would leave it unclear whether the frame, wheels or another part determines the selection. Writing down the expected result with the question makes the requirement precise. {cite}`suarezfigueroa2009requirements`
 
 Competency questions can also concern information inferred from the model. For example, “Which recorded objects can be classified as vehicles?” can include objects recorded as bicycles when the ontology states that every Bicycle is a Vehicle. We keep this classification from our example. {cite}`gruninger1995methodology,w3c2012owl2primer`
 
@@ -95,9 +95,9 @@ For research aimed at future reuse, this means agreeing which main characteristi
 
 With an initial scope and representative records, we can develop a *conceptual model*: a description of the kinds of things in the domain, their relationships and the data values we want to record about them. A sketch and short written explanations give people something concrete to discuss and revise as they work towards a *shared conceptualisation*: an agreed understanding of the model's concepts and relationships. {cite}`uschold1995methodology`
 
-People who know a domain well may still disagree about what a familiar term includes. {cite}`neuhaus2022consensus` People who collect and interpret the data, as well as those who will reuse it, bring different examples and explanations to this discussion. These can reveal distinctions that one modeller might overlook. Involving them helps make different research practices and needs explicit. {cite}`hocker2020participatory`
+People who know a domain well may still disagree about what a familiar term includes. {cite}`neuhaus2022consensus` People who collect and interpret the data, as well as those who will reuse it, bring different examples and explanations to this discussion. Their contributions can reveal distinctions that one modeller might overlook and make different research practices and needs explicit. {cite}`hocker2020participatory`
 
-For example, one colleague might use *bicycle* only for vehicles powered entirely by the rider, while another includes electric assistance. Discussing a concrete example helps them agree what belongs in the model's Bicycle class. A possible agreement is to include two-wheeled cycles designed to be pedalled, with or without electric assistance. Keeping the agreed meaning alongside the example makes the decision understandable to others.
+For example, one colleague might use *bicycle* only for vehicles powered entirely by the rider, while another includes electric assistance. Discussing a concrete example helps them agree what belongs in the model's Bicycle class. A possible agreement is to include two-wheeled cycles designed to be pedalled, with or without electric assistance. Others can follow the decision when the agreed meaning is written down with the example.
 
 Notes on unresolved points keep them available for later discussion. {cite}`uschold1995methodology,neuhaus2022consensus`
 
@@ -113,7 +113,7 @@ The bicycle records give us concrete things to describe. OWL distinguishes the f
 | Datatype property | A property that links an individual to a data value | “has material” links F001 to “steel” |
 | Data value | Text, a number or another value, represented by a *literal* in RDF | “blue” and “steel” are text values |
 
-Bicycle is one class used to describe B001, B002 and B003; each identifier names a particular bicycle. Frame is another class, used for F001, F002 and F003. Keeping classes and individuals distinct lets the same model describe many records.
+Bicycle is one class used to describe B001, B002 and B003; each identifier names a particular bicycle. Frame is another class, used for F001, F002 and F003. Because classes and individuals are kept distinct, the same model can describe many records.
 
 For this use case, “steel” and “aluminium” are values of the “has material” property. Different recorded materials can be described using the same Frame class. Agreed spellings across inventories, such as “steel”, make records easier to match. A separate class is useful when the model needs to distinguish a kind of thing, rather than simply record a different value. {cite}`noy2001ontology`
 
@@ -179,13 +179,13 @@ The numeric datatype `xsd:integer` represents whole numbers. The `xsd:` prefix a
 
 The classes and properties in the sketch should also describe B002 and F002, with their different colour and material values. F003 remains a Frame while its material is unrecorded. Its example box can show the class membership and leave the material value absent.
 
-Comparing two sketches using the same record helps explain the consequences of each choice. For example, writing “has material: steel” inside B001's box would leave the relevant component unspecified. Keeping F001 as a separate individual makes the frame and its material explicit. When a record exposes a missing distinction, we can revise the sketch. {cite}`noy2001ontology` Marking changes in another colour can help others follow the revision.
+Sketching the same record in two ways shows the consequences of each choice. For example, writing “has material: steel” inside B001's box would leave the relevant component unspecified, whereas keeping F001 as a separate individual makes the frame and its material explicit. When a record exposes a missing distinction, we can revise the sketch. {cite}`noy2001ontology` Changes marked in another colour are easier for others to follow.
 
 The agreed sketch is most useful alongside short explanations of its concepts and relationships, the reasons for important choices, and any unresolved points. These notes preserve the reasoning behind the model for the people who will use or change it. {cite}`uschold1995methodology`
 
 ## Labels, definitions and language tags
 
-Clear labels and definitions help other researchers understand and reuse an ontology. Domain experts help develop and refine labels and definitions alongside the sketch, as part of the shared conceptualisation. Drafting, discussing and refining that wording can take a substantial part of ontology development: it makes the agreed meaning explicit and can reveal differences in understanding that still need to be resolved. {cite}`uschold1995methodology,neuhaus2022consensus`
+Clear labels and definitions help other researchers understand and reuse an ontology. Domain experts help develop and refine labels and definitions alongside the sketch, as part of the shared conceptualisation. Settling that wording can take a substantial part of ontology development, because the discussion makes the agreed meaning explicit and can reveal differences in understanding that still need to be resolved. {cite}`uschold1995methodology,neuhaus2022consensus`
 
 ### Choose clear labels and definitions
 
@@ -225,6 +225,6 @@ Here, `bicycle-ontology` gives the example's context, `def` groups class and pro
 
 In our example, class local names start with an uppercase letter and property local names with a lowercase letter; subsequent words are capitalised, as in `hasComponent`. Our property local names express the direction from subject to object: `id:F001 def:hasMaterial "steel"@en .` reads as “F001 has material steel”.
 
-An IRI identifies a term independently of its label or translations. Keeping the IRI stable when revising that text lets existing records continue to refer to the same term. Reusing a term's existing IRI likewise connects the records to its published definition.
+An IRI identifies a term independently of its label or translations. If you keep the IRI when revising that text, existing records still refer to the same term. Likewise, reusing a term's existing IRI connects the records to its published definition.
 
-RDF also allows *blank nodes*: resources without an IRI, written `[ ... ]` in Turtle. They save naming effort now and cost more later: other datasets cannot link to them, loading the same description twice creates a second node, and corrections must find the node through its statements. Wherever possible, give each resource the data describes an IRI based on a stable identifier from the source records. Blank nodes suit structural parts that applications generate, such as parts of the class definitions that Protégé saves in chapter 5. [Blank nodes](https://www.w3.org/TR/rdf11-concepts/#section-blank-nodes), [Updating data](https://www.w3.org/TR/sparql11-update/#deleteData), [Linked Data guidance, section 2.4.1](http://linkeddatabook.com/editions/1.0/#htoc16)
+RDF also allows *blank nodes*: resources without an IRI, written `[ ... ]` in Turtle. They save naming effort, but other datasets cannot link to them, loading the same description twice creates a second node, and corrections must find the node through its statements. Wherever possible, give each resource the data describes an IRI based on a stable identifier from the source records. Blank nodes suit structural parts that applications generate, such as parts of the class definitions that Protégé saves in chapter 5. [Blank nodes](https://www.w3.org/TR/rdf11-concepts/#section-blank-nodes), [Updating data](https://www.w3.org/TR/sparql11-update/#deleteData), [Linked Data guidance, section 2.4.1](http://linkeddatabook.com/editions/1.0/#htoc16)
