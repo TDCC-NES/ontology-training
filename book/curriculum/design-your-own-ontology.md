@@ -27,6 +27,8 @@ Work in small cycles with the people who collect, interpret and reuse the data:
 
 As understanding and research needs develop, the cycle repeats. Comparing each revision with the earlier examples shows whether it still covers them. This iterative approach is also described in *Ontology Development 101*. {cite}`noy2001ontology` The {ref}`optional reading <ontology-development-guidance>` offers further guidance and examples.
 
+Established ontology development {ref}`methodologies <ontology-development-methodologies>` organise similar activities. The Linked Open Terms (LOT) methodology iterates over requirements specification, implementation, publication and maintenance, with recommendations for publishing ontologies as Linked Data. {cite}`povedavillalon2022lot` Chapters 3 to 8 follow this sequence: requirements and a conceptual model in this chapter, implementation and evaluation in chapters 4 to 6, publication in chapter 7 and maintenance in chapter 8. Chapter 9 explores reuse, which LOT includes in implementation.
+
 ```{admonition} Reuse in practice
 :class: note
 

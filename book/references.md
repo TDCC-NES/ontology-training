@@ -66,11 +66,17 @@ The training uses RDF 1.1, OWL 2 and SPARQL 1.1. Start with the primers; consult
 - [Semantic Web for the Working Ontologist](https://www.sciencedirect.com/book/monograph/9780123859655/semantic-web-for-the-working-ontologist) (Allemang and Hendler, 2nd ed., 2011): worked examples of modelling with RDF, RDFS and OWL, and querying with SPARQL.
 - [An Introduction to Ontology Engineering](https://people.cs.uct.ac.za/~mkeet/OEbook/) (Keet, 2nd ed., 2025): a more technical treatment of formal foundations and ontology development methods. The author's site also provides an earlier open edition.
 
+(ontology-development-methodologies)=
 ### Ontology development methodologies
 
+The methodologies below share core activities, such as specifying requirements, implementing the ontology and evaluating it, and differ in emphasis. [Core workflow, section 3](https://doi.org/10.1016/j.engappai.2022.104755)
+
 - [METHONTOLOGY](https://cdn.aaai.org/Symposia/Spring/1997/SS-97-06/SS97-06-005.pdf) (Fernández-López et al., 1997): a lifecycle approach using evolving prototypes, with evaluation and documentation throughout development.
+- [eXtreme Design](https://ceur-ws.org/Vol-516/pap21.pdf) (Presutti et al., 2009): an iterative, collaborative method for pattern-based design, in which stories and competency questions from domain experts become tests for ontology modules.
 - [NeOn](https://doi.org/10.1007/978-3-642-24794-1_2) (Suárez-Figueroa et al., 2012): guidance for different development scenarios, particularly reusing and combining existing knowledge resources.
+- [SAMOD](https://essepuntato.it/papers/samod-owled2016.pdf) (Peroni, 2017): small iterations, each adding a test case built from an exemplar domain description and its competency questions.
 - [LOT (Linked Open Terms)](https://lot.linkeddata.es/) ([Poveda-Villalón et al., 2022](https://doi.org/10.1016/j.engappai.2022.104755)): an iterative workflow covering requirements, implementation, publication and maintenance, with practical guidance and workflow diagrams.
+- [Modular Ontology Modeling](https://doi.org/10.3233/SW-222886) (Shimizu et al., 2023): extends eXtreme Design with modules and schema diagrams developed with domain experts.
 
 ## Bibliography
 
