@@ -182,6 +182,8 @@ Read the statement as “Every Bicycle is a Schema.org Vehicle”. With RDFS inf
 
 Our local Bicycle class keeps its definition and becomes a subclass of Schema.org's Vehicle. With the external axioms available for reasoning, a subproperty inherits the typing consequences of its superproperty's domains and ranges. Check these consequences before adopting the extension. [Class and property hierarchies](https://www.w3.org/TR/owl2-primer/#Property_Hierarchies)
 
+Extension axioms describe local terms, so their consequences concern only resources described with those terms. Adding `schema:color rdfs:domain def:Bicycle .` to our ontology would instead classify everything with a `schema:color` value as a Bicycle, including cars described by other projects that use our ontology. Changing the meaning of another publisher's terms in this way is known as *ontology hijacking*. [Ontology hijacking, section 2.4.1](https://ceur-ws.org/Vol-628/ldow2010_paper04.pdf) Specify how your records use an external term with {ref}`SHACL shapes <reuse-information-model>`, and request changes to the term itself from its maintainers.
+
 ## Align classes and properties
 
 *Alignment* records a relationship between terms, including newly defined local classes or properties and terms in other ontologies. The Bicycle–Vehicle axiom above is both an extension and an alignment: it expresses a local distinction and relates it to an external class.
