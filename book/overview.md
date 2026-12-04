@@ -9,7 +9,7 @@ This training is for researchers, PhD candidates, and research support staff (fo
 
 No prior experience with ontologies, RDF, OWL, the Semantic Web or programming is required. You do not need a use case of your own to get started: a shared running example is used throughout.
 
-For the practical chapters, you need a computer with a Web browser, a plain-text editor and permission to install applications. Chapters 6 and 7 run supplied commands in a terminal, with instructions for each step. Check the setup instructions for the {doc}`Protégé walkthrough <curriculum/build-your-ontology-in-owl>`, {ref}`data conversion <rmlmapper-setup>` and {ref}`documentation generation <owl-ontology-structure>` before starting those chapters.
+For the practical chapters, you need a computer with a Web browser, a plain-text editor and permission to install applications. Chapters 6 and 7 run supplied commands in a terminal, with instructions for each step. You’ll find setup instructions in the walkthroughs for {doc}`Protégé <curriculum/build-your-ontology-in-owl>`, {ref}`data conversion <rmlmapper-setup>` and {ref}`documentation generation <owl-ontology-structure>`. If you skip the conversion, you can use the supplied RDF for the rest of chapter 6.
 
 ## What you will learn
 
@@ -21,18 +21,14 @@ By the end of this training, you will be able to:
 4. Build a small OWL 2 ontology with classes, individuals, properties, domains, ranges, datatypes and logical axioms, using consistent IRIs, labels and definitions.
 5. Check logical consistency with a reasoner, validate RDF data with SHACL, and use representative records to identify and correct modelling problems.
 6. Transform source records into RDF using an ontology, query the data with SPARQL, visualise its relationships and interpret inferred statements.
-7. Document and prepare an ontology for publication, choose a licence and versioning approach that fits your project, make it findable and citable, and plan how it will be maintained.
+7. Document and prepare an ontology for publication, choose a licence and versioning approach that fits your project, explain how to make the ontology findable and citable, and plan how it will be maintained.
 8. Assess existing ontologies and vocabularies, reuse suitable terms, map your ontology to them, and justify your reuse and mapping choices.
 
 (how-to-use)=
 ## How to use this training
 
-Browse all chapters, sections and subsections in the {ref}`course contents <course-contents>`.
+This course is best followed in order because the walkthroughs build on one another. The bicycle model you sketch guides the ontology you build and how you describe and query the inventory records. In the final chapter, you’ll use the same example to explore how to reuse existing terms.
 
-Work through the curriculum in order, following the examples and walkthroughs. Each chapter builds on the last.
+Use the {ref}`course contents <course-contents>` to find your place. You can skip sections marked optional and consult the {doc}`OWL 2 cheat sheet <curriculum/owl-2-cheat-sheet>` as needed.
 
-Publishing your own ontology is follow-up work, as explained in {doc}`chapter 7 <curriculum/publish-your-ontology>`.
-
-In this training, we first build a small ontology to understand the modelling choices involved, then explore reuse in depth.
-
-Found an error, or have a suggestion? Use the {octicon}`pencil;1em` edit button at the top of any page to propose a change on GitHub, or [open an issue](https://github.com/TDCC-NES/ontology-training/issues).
+In {doc}`chapter 7 <curriculum/publish-your-ontology>`, you’ll prepare an ontology for publication and check the course’s published example. You can publish your own ontology after the training.

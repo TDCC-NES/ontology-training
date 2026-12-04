@@ -42,6 +42,7 @@ sphinx:                                              # Options passed on to the 
     html_favicon: figures/favicon.png
     templates_path: ["_templates"]
     html_sidebars:
+      intro: [navbar-logo.html, search-button-field.html, sbt-sidebar-nav.html, page-toc.html]
       "**": [navbar-logo.html, search-button-field.html, page-toc.html, sbt-sidebar-nav.html]
     html_extra_path:
     - _static/overview.html                          # Preserve the former course overview URL.
