@@ -7,7 +7,7 @@ By the end of this chapter, you will be able to:
 
 - Explain how an ontology makes the meaning of research data explicit.
 - Compare ontologies with controlled vocabularies, taxonomies and thesauri for a research task.
-- Explain how OWL supports exchanging ontologies and inferring additional statements.
+- Explain how the Web Ontology Language (OWL) helps different applications read the same ontology and use it to draw conclusions about data.
 - Explain how OWL reasoning handles missing information and identifiers that may refer to the same thing.
 :::
 
@@ -15,19 +15,17 @@ By the end of this chapter, you will be able to:
 
 Making the meaning of research data explicit can help researchers describe, publish, find, integrate and reuse it. This includes recording domain knowledge independently of individual applications: what the data represents and how the things it describes relate to each other. 
 
-In this training, we use the following definition: “*An ontology is a formal, explicit specification of a shared conceptualisation*”. {cite}`studer1998knowledge`
-
-A conceptualisation is a model of the things and relationships relevant to a domain, or area of interest. Shared means agreed by a community. The terms and assumptions are stated explicitly, in a formal language that applications can interpret.
+In this training, we use the following definition: “*An ontology is a formal, explicit specification of a shared conceptualisation*”. {cite}`studer1998knowledge` A *conceptualisation* is a model of the things and relationships relevant to a domain, or area of interest. *Shared* means agreed by a community. The terms and assumptions are stated explicitly, in a formal language that applications can interpret.
 
 When researchers describe their data with an ontology, others can inspect the model's assumptions and assess whether the data fits their own work. Shared definitions also let researchers interpret data consistently across projects. This supports standardisation and interoperability, the “I” in [FAIR](https://www.gofair.foundation/fair-principles): Findable, Accessible, Interoperable and Reusable data. {cite}`wilkinson2016fair`
 
-Models from different fields can be connected where their concepts overlap. These links help researchers investigate questions that span multiple disciplines. {cite}`bernerslee2004connectingsciences`
+Models from different fields can be connected by identifying concepts they share or by stating how distinct concepts relate. These links help researchers investigate questions that span multiple disciplines. {cite}`bernerslee2004connectingsciences`
 
 ## Related approaches
 
 | Approach | What it provides |
 |---|---|
-| Glossary | Explanations of the meanings of terms |
+| Glossary | Terms with definitions of the concepts they name |
 | Data dictionary | Descriptions of dataset fields, including their meanings, data types and permitted values |
 | Controlled vocabulary | Agreed terms or concepts for consistent description and indexing |
 | Taxonomy | Concepts organised in a hierarchy of broader and narrower categories |
@@ -36,41 +34,41 @@ Models from different fields can be connected where their concepts overlap. Thes
 
 These approaches are not mutually exclusive. For example, taxonomies and thesauri are forms of controlled vocabulary. {cite}`isaac2009skosprimer` And an ontology typically organises its classes in a taxonomic hierarchy. {cite}`noy2001ontology,w3c2012owl2primer`
 
-SKOS (Simple Knowledge Organization System) is a W3C standard for publishing controlled vocabularies, taxonomies and thesauri as Linked Data. Its concepts have labels and broader, narrower and related links for consistent description and search, but these links are informal: a narrower concept can be a part rather than a kind, such as *engine* under *car*. An ontology's subclass statement instead means that every member also belongs to the superclass, which supports inference. The two can work together: an ontology property can take SKOS concepts as values. [SKOS and OWL](https://www.w3.org/TR/skos-reference/#L1045)
+SKOS (Simple Knowledge Organization System) is a W3C standard for publishing controlled vocabularies, taxonomies and thesauri as Linked Data. It lets you label concepts and link them as broader, narrower or related for consistent description and search. For example, a SKOS thesaurus can place *car* under *vehicle* and link *car* and *engine* as related concepts. In OWL, declaring *Car* a subclass of *Vehicle* lets an application infer that anything recorded as a car is also a vehicle.
 
-The appropriate level of modelling depends on the research task: a data dictionary or controlled vocabulary may be enough. An ontology is useful when you need a shared model of the things your data describes, their relationships and the logical statements that support interpretation or inference. Its value depends on whether these benefits justify the work needed to agree, document and maintain the model. {cite}`noy2001ontology,w3c2017dwbp`
+The appropriate level of modelling depends on the research task. A data dictionary may be enough to explain the fields in a dataset. A controlled vocabulary can help researchers use the same material terms across inventories. An ontology is useful when researchers need a shared model of what their data describes, how those things relate and what can be inferred. Its benefits need to justify the work of agreeing on, documenting and maintaining the model. {cite}`noy2001ontology,w3c2017dwbp`
+
+An ontology and a controlled vocabulary can also work together. An OWL ontology can define a relationship called “has material”. A SKOS vocabulary can provide a concept such as *steel*. A record about a component can then use “has material” to link that component to the concept for steel. [SKOS and OWL](https://www.w3.org/TR/skos-reference/#L1045)
 
 ## Why OWL?
 
-Ontologies can be represented in different ways. This training focuses on OWL 2 (Web Ontology Language), an open standard from the World Wide Web Consortium (W3C) for representing ontologies on the Web. OWL gives applications a shared language for exchanging and interpreting ontologies. Applications can use an OWL ontology to infer additional facts and check for logical inconsistencies. {cite}`w3c2012owl2primer`
+Ontologies can be represented in different ways. This training uses OWL 2, an open standard from the World Wide Web Consortium (W3C) for representing ontologies on the Web. OWL gives applications a shared language for exchanging and interpreting ontologies. Applications can use an OWL ontology to infer additional facts and check for logical inconsistencies. {cite}`w3c2012owl2primer` The W3C working group chose OWL as the short name for the Web Ontology Language by rearranging its initials, WOL. In the *Winnie-the-Pooh* stories, Owl spells his own name WOL. [W3C FAQ](https://www.w3.org/press-releases/2003/owl/)
 
 OWL builds on RDF, the Resource Description Framework, which is also an open W3C standard and expresses information as statements about things and their relationships. Every OWL 2 ontology has a standard RDF representation, so the model can be shared and queried with the same technologies as the data. {cite}`w3c2012owl2overview`
 
 (running-example)=
 ## The bicycle example
 
-We will use a bicycle inventory as a running example throughout the training.
+Imagine an engineering team studying how much bicycle frames flex under load. To select steel and aluminium frames for testing, the team looks through inventories kept by several labs. We will use a few fictional inventory records to follow that selection step throughout the training.
 
-B001 is our fictional blue cargo bicycle, or *bakfiets* in Dutch. It has two wheels, a cargo box and a steel frame (F001). Cargo bicycles are designed to carry loads in addition to the rider, such as passengers or goods.
+B001 is our fictional blue cargo bicycle, or *bakfiets* in Dutch. It has two wheels, a cargo box and a steel frame (F001). Cargo bicycles are designed to carry goods or passengers as well as the rider.
 
 ![B001, a blue two-wheeled cargo bicycle with a cargo box in front of the rider.](../figures/b001-cargo-bicycle.svg)
 
-To answer a question such as “Which bicycles have steel frames?”, we need to record which bicycle has which frame and the frame's material. An ontology can define bicycles, frames and their properties and relationships in a shared model, so different inventories can describe them consistently.
+To answer “Which bicycles have a frame recorded as steel?”, the team needs to know which frame each bicycle has and what material is recorded for that frame. An ontology gives the labs a shared way to describe bicycles, frames and the relationships between them.
 
-For example, Bicycle and Frame are classes, “has component” is a property, and “Every Bicycle is a Vehicle” is a logical statement. If B001 is recorded as a Bicycle, an application can also infer that it is a Vehicle. {cite}`w3c2012owl2primer`
+We can describe B001 as a bicycle and F001 as a frame. In the ontology, Bicycle and Frame are *classes* that represent these kinds of things. The property “has component” links B001 to F001. If the ontology says that every bicycle is a vehicle, an application can infer that B001 is also a vehicle. {cite}`w3c2012owl2primer`
 
 ## Open-world assumption and identity
 
-Research groups often describe different aspects of the same things and choose identifiers independently.
-
-*OWL reasoning* derives conclusions that follow logically from the ontology and its data. It follows the open-world assumption and makes no unique-name assumption. {cite}`w3c2012owl2primer`
+The inference about B001 is an example of *OWL reasoning*. An application uses the ontology and the recorded data together to draw a conclusion. {cite}`w3c2012owl2primer`
 
 ### Working with incomplete information
 
-OWL makes the *open-world assumption (OWA)*: a statement can be true even when it has not been recorded or inferred. An inventory might describe F001 without recording its material. That omission does not imply that the frame is not steel; our inventory can supply the missing material. Research groups can therefore contribute complementary descriptions and extend their knowledge as new findings become available. {cite}`w3c2012owl2primer` [Distributed descriptions in OWL](https://www.w3.org/TR/owl-guide/#StructureOfOntologies)
+Suppose one lab’s inventory lists F001 without recording its material. From that record alone, the team cannot tell whether the frame is steel. Another lab may have recorded the material. This illustrates OWL’s *open-world assumption*. {cite}`w3c2012owl2primer` [Distributed descriptions in OWL](https://www.w3.org/TR/owl-guide/#StructureOfOntologies)
 
 ### Linking different identifiers
 
-OWL makes *no unique-name assumption*: different identifiers may refer to the same thing. Another inventory might identify our bicycle as C17. The identifiers B001 and C17 alone do not establish whether they refer to one bicycle or two. This can be stated explicitly or inferred from other statements. Once both identifiers are known to refer to the same bicycle, an application can use OWL reasoning to combine information recorded under either identifier. Research groups can therefore connect their descriptions while retaining their own identifiers. {cite}`w3c2012owl2primer`
+Suppose one lab lists a bicycle as B001 and another lists a bicycle as C17. The identifiers alone leave open whether the labs recorded one bicycle or two. OWL makes *no unique-name assumption*. When the ontology and records establish that both identifiers refer to the same bicycle, an application can use the information recorded under either identifier. {cite}`w3c2012owl2primer`
 
 Links to the relevant [W3C standards and guides](../references.md) are collected on the References page.
