@@ -38,11 +38,13 @@ SKOS (Simple Knowledge Organization System) is a W3C standard for publishing con
 
 The appropriate level of modelling depends on the research task. A data dictionary may be enough to explain the fields in a dataset. A controlled vocabulary can help researchers use the same material terms across inventories. An ontology is useful when researchers need a shared model of what their data describes, how those things relate and what can be inferred. Its benefits need to justify the work of agreeing on, documenting and maintaining the model. {cite}`noy2001ontology,w3c2017dwbp`
 
-An ontology and a controlled vocabulary can also work together. An OWL ontology can define a relationship called “has material”. A SKOS vocabulary can provide a concept such as *steel*. A record about a component can then use “has material” to link that component to the concept for steel. [SKOS and OWL](https://www.w3.org/TR/skos-reference/#L1045)
+An ontology and a controlled vocabulary often work together. An OWL ontology can define a relationship called “has material”. A SKOS vocabulary can provide a concept such as *steel*. A record about a component can then use “has material” to link that component to the concept for steel. [SKOS and OWL](https://www.w3.org/TR/skos-reference/#L1045) In the bicycle example, we record material names as text to keep the model simple.
 
 ## Why OWL?
 
-Ontologies can be represented in different ways. This training uses OWL 2, an open standard from the World Wide Web Consortium (W3C) for representing ontologies on the Web. OWL gives applications a shared language for exchanging and interpreting ontologies. Applications can use an OWL ontology to infer additional facts and check for logical inconsistencies. {cite}`w3c2012owl2primer` The W3C working group chose OWL as the short name for the Web Ontology Language by rearranging its initials, WOL. In the *Winnie-the-Pooh* stories, Owl spells his own name WOL. [W3C FAQ](https://www.w3.org/press-releases/2003/owl/)
+Ontologies can be represented in different ways. This training uses OWL 2, an open standard from the World Wide Web Consortium (W3C) for representing ontologies on the Web. The W3C first standardised OWL in 2004 and published OWL 2 in 2009. Researchers and organisations have used OWL to develop and share ontologies in the life sciences, healthcare, engineering, finance and cultural heritage.
+
+OWL gives applications a shared language for exchanging and interpreting ontologies. Applications can use an OWL ontology to infer additional facts and check for logical inconsistencies. {cite}`w3c2012owl2primer` The W3C working group chose OWL as the short name for the Web Ontology Language by rearranging its initials, WOL. In the *Winnie-the-Pooh* stories, Owl spells his own name WOL. [W3C FAQ](https://www.w3.org/press-releases/2003/owl/)
 
 OWL builds on RDF, the Resource Description Framework, which is also an open W3C standard and expresses information as statements about things and their relationships. Every OWL 2 ontology has a standard RDF representation, so the model can be shared and queried with the same technologies as the data. {cite}`w3c2012owl2overview`
 
@@ -65,7 +67,7 @@ The inference about B001 is an example of *OWL reasoning*. An application uses t
 
 ### Working with incomplete information
 
-Suppose one lab’s inventory lists F001 without recording its material. From that record alone, the team cannot tell whether the frame is steel. Another lab may have recorded the material. This illustrates OWL’s *open-world assumption*. {cite}`w3c2012owl2primer` [Distributed descriptions in OWL](https://www.w3.org/TR/owl-guide/#StructureOfOntologies)
+Suppose one lab’s inventory lists frame F001 without recording its material. Under OWL’s *open-world assumption*, a statement can be true even if it is missing from the available data. The missing entry alone gives an application no basis for ruling out steel. Another lab may have recorded that F001 is made of steel. {cite}`w3c2012owl2primer` [Distributed descriptions in OWL](https://www.w3.org/TR/owl-guide/#StructureOfOntologies)
 
 ### Linking different identifiers
 
