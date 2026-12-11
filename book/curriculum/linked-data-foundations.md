@@ -17,9 +17,9 @@ By the end of this chapter, you will be able to:
 
 ## What is Linked Data?
 
-*Linked Data* is an approach to publishing structured data on the Web so that people and applications can find related information by following links.
+*Linked Data* is an approach to publishing structured data on the Web so that people and applications can find related information by following links. 
 
-The approach follows four [Linked Data principles](https://www.w3.org/DesignIssues/LinkedData.html):
+Sir Tim Berners-Lee, who invented the World Wide Web, set out four Linked Data principles in 2006. [Linked Data design note](https://www.w3.org/DesignIssues/LinkedData.html)
 
 1. Use Web identifiers to name things.
 2. Use HTTP or HTTPS identifiers that people and applications can look up.
@@ -28,9 +28,11 @@ The approach follows four [Linked Data principles](https://www.w3.org/DesignIssu
 
 Linked Data can be access-controlled. *Linked Open Data* is openly accessible under an open licence.
 
+In his 2009 TED talk, Berners-Lee makes the case for publishing and linking open data on the Web, with examples ranging from drug discovery to collaborative mapping. [*The next web*](https://www.ted.com/talks/tim_berners_lee_the_next_web)
+
 ## RDF: the data model for Linked Data
 
-Linked Data uses RDF, a W3C standard data model, to express descriptions and links as statements about *resources*: people, objects, documents or concepts. Each statement is a *triple* with a *subject* (what is described), a *predicate* (the property or relationship) and an *object* (what it relates to, or a value). [RDF Primer](https://www.w3.org/TR/rdf11-primer/)
+Linked Data uses RDF, a W3C standard data model, to express descriptions and links as statements about *resources* such as people, objects, documents or concepts. Each statement is a *triple* with a *subject* (what is described), a *predicate* (the property or relationship) and an *object* (what it relates to, or a value). [RDF Primer](https://www.w3.org/TR/rdf11-primer/)
 
 In the {ref}`bicycle inventory <running-example>`, B001 is the bicycle and F001 its frame:
 
@@ -40,13 +42,13 @@ In the {ref}`bicycle inventory <running-example>`, B001 is the bicycle and F001 
 | B001 | has colour | “blue” |
 | F001 | has material | “steel” |
 
-RDF uses *IRIs* (Internationalized Resource Identifiers) as names across datasets. The same IRI identifies the same resource wherever it appears, including across datasets. Since another inventory could also have a B001, we use `https://w3id.org/bicycle-ontology/id/B001` for our bicycle and `https://w3id.org/bicycle-ontology/id/F001` for its frame. Properties and classes have IRIs too. [RDF IRIs](https://www.w3.org/TR/rdf11-concepts/#section-IRIs)
+RDF uses *IRIs* (Internationalized Resource Identifiers) to name resources. The same IRI identifies the same resource wherever it appears. `B001` and `F001` are local inventory codes. Another lab could use `B001` for a different bicycle. To identify our bicycle and its frame across datasets, we add each code to the project's Web address for identifiers. We use `https://w3id.org/bicycle-ontology/id/B001` for the bicycle and `https://w3id.org/bicycle-ontology/id/F001` for its frame. Properties and classes have IRIs too. [RDF IRIs](https://www.w3.org/TR/rdf11-concepts/#section-IRIs)
 
 ## From statements to knowledge graphs
 
-A *knowledge graph* represents things and their relationships in a graph data model. [Hogan et al., *Knowledge Graphs*](https://www.aidanhogan.com/docs/knowledge-graphs-computing-surveys.pdf) This course covers only knowledge graphs that use RDF and follow Linked Data principles.
+A *knowledge graph* represents things and their relationships in a graph data model. [Hogan et al., *Knowledge Graphs*](https://www.aidanhogan.com/docs/knowledge-graphs-computing-surveys.pdf) This course focuses on knowledge graphs that use RDF and follow Linked Data principles.
 
-An *RDF graph* is a set of triples. The diagram adds three statements to those in the table: B001 is a Bicycle, F001 is a Frame, and every Bicycle is a Vehicle. In this compact view, boxes labelled with short resource names are *nodes* connected by labelled arrows. Repeated subject or object IRIs connect statements at the same node.
+An *RDF graph* is a set of triples. The diagram adds three statements to those in the table: B001 is a Bicycle, F001 is a Frame, and every Bicycle is a Vehicle. The boxes are *nodes* labelled with short resource names. Each arrow points from the subject to the object, and its label names the predicate.
 
 <div role="img" aria-label="B001 has component F001 and has colour blue. F001 has material steel. B001 has type Bicycle and F001 has type Frame. Bicycle is a subclass of Vehicle.">
 
@@ -54,7 +56,7 @@ An *RDF graph* is a set of triples. The diagram adds three statements to those i
 ---
 name: bicycle-rdf-graph
 align: center
-caption: Six RDF statements. Classes have square corners; instances have rounded corners.
+caption: Six RDF statements. In this course, we draw classes in square-cornered boxes and instances in rounded boxes.
 ---
 %%{init: {"theme": "base", "themeVariables": {"darkMode": false, "background": "#ffffff", "lineColor": "#44546a", "textColor": "#182c3e", "primaryTextColor": "#182c3e", "edgeLabelBackground": "#ffffff"}, "themeCSS": "& { background-color: #ffffff !important; } .edgeLabel, .edgeLabel p { color: #182c3e !important; }"}}%%
 block-beta
@@ -78,19 +80,17 @@ block-beta
 
 </div>
 
-Inside B001's box, “blue” is a text *literal*: a value in the object position of a triple. A literal's *datatype* tells applications how to interpret its written value, for example as text, a number or a date. [RDF literals](https://www.w3.org/TR/rdf11-concepts/#section-Graph-Literal)
+To keep the diagram compact, we write the colour and material statements inside the boxes for B001 and F001. In “B001 has colour blue”, “blue” is a text *literal* in the object position of the triple. A literal's *datatype* tells applications how to interpret its written form, for example as text, a number or a date. [RDF literals](https://www.w3.org/TR/rdf11-concepts/#section-Graph-Literal)
 
-Bicycle is a *class* representing a kind of thing, shown in a square box. B001 is a particular bicycle, an *instance* of that class, shown in a rounded box. The *type* arrow from B001 to Bicycle records this membership. [RDF types](https://www.w3.org/TR/rdf-schema/#ch_type)
+Bicycle is a *class* representing a kind of thing. B001 is a particular bicycle, an *instance* of that class. The *type* arrow from B001 to Bicycle records this membership. [RDF types](https://www.w3.org/TR/rdf-schema/#ch_type)
 
-RDF Schema (RDFS) provides the *subclass of* relationship between classes. Every instance of Bicycle is also an instance of Vehicle, so B001 also belongs to Vehicle. [RDF subclasses](https://www.w3.org/TR/rdf-schema/#ch_subclassof)
+RDF Schema (RDFS) provides terms for describing classes and properties in RDF. One of these is *subclass of*, which OWL also uses when an ontology is expressed in RDF. Since Bicycle is a subclass of Vehicle, every instance of Bicycle is also an instance of Vehicle, including B001. [RDF subclasses](https://www.w3.org/TR/rdf-schema/#ch_subclassof), [OWL 2 mapping to RDF](https://www.w3.org/TR/owl2-mapping-to-rdf/)
 
-An ontology defines classes such as Bicycle and properties such as “has component”, and states that Bicycle is a subclass of Vehicle. The *instance data* uses the IRIs of these terms to describe B001 and F001. RDF can express both the ontology and the instance data. [Ontology terms in RDF](https://www.w3.org/TR/rdf11-primer/#section-vocabulary)
+In the diagram, “Bicycle is a subclass of Vehicle” comes from the ontology. The five statements about B001 and F001 are *instance data*. They use classes and properties from the ontology, such as Bicycle, Frame and “has component”. RDF can express both the ontology and the instance data. [Ontology terms in RDF](https://www.w3.org/TR/rdf11-primer/#section-vocabulary)
 
 RDF is *flexible*: researchers can extend a graph with new properties and relationships as research needs develop. [RDF data model](https://www.w3.org/RDF/)
 
-Using the same IRI for the same resource connects descriptions across datasets, even when their structures differ. For example, one dataset can link B001 to F001 while another records F001's material. When the graphs are combined, the shared IRI `https://w3id.org/bicycle-ontology/id/F001` connects these statements at the same node. [Combining RDF graphs](https://www.w3.org/TR/rdf11-concepts/#managing-graphs)
-
-`http://w3id.org/bicycle-ontology/id/F001` and `https://w3id.org/bicycle-ontology/id/F001` are different IRIs. A browser may follow a redirect between them. Queries match IRIs exactly, so using one can miss data recorded with the other. [IRI comparison](https://www.w3.org/TR/rdf11-concepts/#section-IRIs), [SPARQL matching](https://www.w3.org/TR/sparql11-query/#BGPsparql)
+Using the same IRI for the same resource connects descriptions across datasets, even when their structures differ. For example, one dataset can link B001 to F001 while another records F001's material. When both datasets use `https://w3id.org/bicycle-ontology/id/F001`, their statements connect at the same node in the combined graph. If the second dataset uses `http://w3id.org/bicycle-ontology/id/F001`, the graph has two nodes for the same frame. A query that follows B001's link can then miss the material, even if a browser follows a redirect between the two addresses. [Combining RDF graphs](https://www.w3.org/TR/rdf11-concepts/#managing-graphs), [IRI comparison](https://www.w3.org/TR/rdf11-concepts/#section-IRIs), [SPARQL matching](https://www.w3.org/TR/sparql11-query/#BGPsparql)
 
 ## The data-centric approach
 
@@ -98,17 +98,9 @@ An inventory application and an analysis application can reuse the same bicycle 
 
 ## Serialisation: Turtle and other formats
 
-*Serialisation* represents an RDF graph in a format for storage or exchange. Turtle, JSON-LD, RDF/XML and N-Triples are RDF serialisation formats: they can represent the same graph using different syntax. [RDF serialisation formats](https://www.w3.org/TR/rdf11-primer/#section-graph-syntax)
+*Serialisation* represents an RDF graph in a format for storage or exchange. Turtle, JSON-LD, RDF/XML and N-Triples can express the same graph with different syntax. We use *Turtle* for the course examples because it is a compact, readable text format. [RDF serialisation formats](https://www.w3.org/TR/rdf11-primer/#section-graph-syntax), [Turtle specification](https://www.w3.org/TR/turtle/)
 
-We use *Turtle* for the course examples because its compact syntax makes RDF statements easier to read, edit and check. RDF/XML is an alternative when an application or publishing workflow requires it. [Turtle specification](https://www.w3.org/TR/turtle/)
-
-For the bicycle graph, *prefixes* abbreviate IRIs: `id:B001` expands to `https://w3id.org/bicycle-ontology/id/B001`. Here, `def:` abbreviates class and property IRIs, `id:` individual IRIs and `rdfs:` RDF Schema terms, so `def:Bicycle` expands to `https://w3id.org/bicycle-ontology/def/Bicycle`. [RDF Turtle](https://www.w3.org/TR/turtle/#simple-triples)
-
-The `@prefix` declarations below define these abbreviations; the remaining lines express the graph's six statements.
-
-As a predicate, `a` is Turtle shorthand for the *type* relationship shown in the diagram (the RDF property `rdf:type`). A semicolon continues statements about the same subject; a full stop ends the block. Triple order does not change the graph.
-
-The colour and material names use `@en` to identify their language as English.
+Here are the six triples from the bicycle diagram in Turtle.
 
 ```turtle
 @prefix def: <https://w3id.org/bicycle-ontology/def/> .
@@ -125,7 +117,11 @@ id:F001 a def:Frame ;
 def:Bicycle rdfs:subClassOf def:Vehicle .
 ```
 
-If we recorded that B001 has two wheels, `2` would represent an integer that applications can use in calculations, while `"2"` would represent a text string.
+Turtle uses *prefixes* to shorten IRIs that share the same beginning. The `@prefix` declarations at the top assign a short label to each shared beginning. To expand a *prefixed name*, replace the prefix and its colon with the IRI in the declaration. For example, `id:B001` expands to `https://w3id.org/bicycle-ontology/id/B001`, and `def:Bicycle` expands to `https://w3id.org/bicycle-ontology/def/Bicycle`. Here we use `id:` for individuals, `def:` for classes and properties, and `rdfs:` for RDF Schema terms. [Turtle IRIs](https://www.w3.org/TR/turtle/#sec-iri)
+
+Read `id:B001 a def:Bicycle` as “B001 is a Bicycle”. In Turtle, `a` stands for the predicate `rdf:type`, shown as the *type* arrow in the diagram. A semicolon carries the subject forward to the next predicate and object, so the first group contains three triples about B001. A full stop ends the group. The next group describes F001, and the final triple records the subclass relationship. The same triples describe the same graph in any order. [Turtle predicate lists](https://www.w3.org/TR/turtle/#predicate-lists)
+
+The colour and material names carry the English *language tag*, written `@en` in Turtle. Turtle syntax also distinguishes numbers from text. If we recorded B001's wheel count, `2` would represent an integer that applications can use in calculations. The quoted form `"2"` represents text. [Turtle literals](https://www.w3.org/TR/turtle/#sec-literals)
 
 (sparql-basics)=
 ## Query RDF with SPARQL
@@ -146,16 +142,16 @@ WHERE {
 }
 ```
 
-The patterns inside `WHERE` use the familiar Turtle forms `a` and `;`. The same `?frame` in both patterns connects each bicycle to its frame's material. `SELECT` chooses the variable to return, and `DISTINCT` returns each matching bicycle once, even if several frames match. The result is `https://w3id.org/bicycle-ontology/id/B001`; the query interface may display an abbreviated name. [SPARQL basic queries](https://www.w3.org/TR/sparql11-query/#WritingSimpleQueries)
+The patterns inside `WHERE` use the familiar Turtle forms `a` and `;`. Reusing `?frame` makes the query check the material of the frame linked to the bicycle. `SELECT` chooses the variable to return, and `DISTINCT` returns each matching bicycle once, even if several frames match. The result is `https://w3id.org/bicycle-ontology/id/B001`; the query interface may display an abbreviated name. [SPARQL basic queries](https://www.w3.org/TR/sparql11-query/#WritingSimpleQueries)
 
-The material pattern matches the language-tagged value `"steel"@en`. `"Steel"@en`, `"steel"@nl` and the untagged string `"steel"` are different RDF terms. Consistent source-data preparation and conversion make these matches reliable.
+The material pattern matches the language-tagged value `"steel"@en`. If another inventory records the same material as `"Steel"@en`, we can write a query that matches both `"steel"@en` and `"Steel"@en`.
 
 (shacl-basics)=
 ## Validate RDF with SHACL
 
 *SHACL* (Shapes Constraint Language) is a W3C standard for validating RDF graphs against chosen requirements, expressed as *shapes*. Shapes are themselves RDF. A validator takes the graph to check (the *data graph*) and a *shapes graph*, and produces a validation report. [SHACL specification](https://www.w3.org/TR/shacl/)
 
-For an inventory review that needs recorded materials, we can require each Frame to have at least one `hasMaterial` value. This *property shape* expresses that requirement. The `sh:` prefix names SHACL terms; `shape:` names our example shape:
+For an inventory review that needs recorded materials, we can require each Frame to have at least one `hasMaterial` value. This *property shape* expresses that requirement. The `sh:` prefix is for SHACL terms. We use `shape:` to write our shape's IRI as `shape:FrameMaterial`.
 
 ```turtle
 @prefix def: <https://w3id.org/bicycle-ontology/def/> .
