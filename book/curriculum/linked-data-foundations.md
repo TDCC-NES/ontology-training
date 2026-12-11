@@ -149,7 +149,7 @@ The material pattern matches the language-tagged value `"steel"@en`. If another 
 (shacl-basics)=
 ## Validate RDF with SHACL
 
-*SHACL* (Shapes Constraint Language) is a W3C standard for validating RDF graphs against chosen requirements, expressed as *shapes*. Shapes are themselves RDF. A validator takes the graph to check (the *data graph*) and a *shapes graph*, and produces a validation report. [SHACL specification](https://www.w3.org/TR/shacl/)
+*SHACL* (Shapes Constraint Language) is a W3C standard for checking whether an RDF graph meets chosen requirements. These requirements are written in RDF as *shapes*. In this example, the bicycle graph above is the *data graph*, and the Turtle block below is the *shapes graph*. A validator uses both graphs and reports whether the data meets the requirements. [SHACL specification](https://www.w3.org/TR/shacl/)
 
 For an inventory review that needs recorded materials, we can require each Frame to have at least one `hasMaterial` value. This *property shape* expresses that requirement. The `sh:` prefix is for SHACL terms. We use `shape:` to write our shape's IRI as `shape:FrameMaterial`.
 
@@ -166,7 +166,7 @@ shape:FrameMaterial a sh:PropertyShape ;
 
 `sh:targetClass` selects Frame instances, `sh:path` names the property to check and `sh:minCount 1` requires at least one recorded value. [Property shapes](https://www.w3.org/TR/shacl/#property-shapes), [minimum count](https://www.w3.org/TR/shacl/#MinCountConstraintComponent)
 
-The bicycle graph above conforms: F001 has a recorded material. If its material statement were removed, the report would identify F001 and `hasMaterial` as failing the minimum-count requirement.
+The bicycle graph conforms because F001 has a recorded material. If that statement were removed, the report would flag F001 for having no `hasMaterial` value.
 
 The data graph can also be an ontology: a shape could check that its classes have labels. SHACL can therefore check chosen requirements for both ontology descriptions and instance data. [Data graphs](https://www.w3.org/TR/shacl/#data-graph)
 
