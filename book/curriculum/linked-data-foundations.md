@@ -6,7 +6,7 @@
 
 By the end of this chapter, you will be able to:
 
-- Explain how Linked Data connects research data across datasets and applications.
+- Explain how Linked Data connects data across datasets and applications.
 - Identify the subject, predicate and object of an RDF statement and explain what it records.
 - Interpret a simple Turtle example by expanding prefixed names to full IRIs and identifying literal values.
 - Explain which statements a basic SPARQL query matches and why it returns its result.
@@ -17,19 +17,14 @@ By the end of this chapter, you will be able to:
 
 ## What is Linked Data?
 
-*Linked Data* is an approach to publishing structured data on the Web so that people and applications can find related information by following links. 
-
-Sir Tim Berners-Lee, who invented the World Wide Web, set out four Linked Data principles in 2006. [Linked Data design note](https://www.w3.org/DesignIssues/LinkedData.html)
+*Linked Data* is an approach to publishing structured data on the Web so that people and applications can find related information by following links. Sir Tim Berners-Lee, who invented the World Wide Web, set out four Linked Data principles in 2006. [Linked Data design note](https://www.w3.org/DesignIssues/LinkedData.html)
 
 1. Use Web identifiers to name things.
 2. Use HTTP or HTTPS identifiers that people and applications can look up.
 3. When an identifier is looked up, provide useful descriptions using the Resource Description Framework (RDF).
 4. Include links to other identifiers, so related information can be discovered.
 
-Linked Data can be access-controlled. *Linked Open Data* is openly accessible under an open licence.
-
-In his 2009 TED talk, Berners-Lee makes the case for publishing and linking open data on the Web, with examples ranging from drug discovery to collaborative mapping. [*The next web*](https://www.ted.com/talks/tim_berners_lee_the_next_web)
-
+Linked Data can be access-controlled. *Linked Open Data* is openly accessible under an open licence. In his 2009 TED talk, Berners-Lee makes the case for publishing and linking open data on the Web, with examples ranging from drug discovery to collaborative mapping. [*The next web*](https://www.ted.com/talks/tim_berners_lee_the_next_web)
 ## RDF: the data model for Linked Data
 
 Linked Data uses RDF, a W3C standard data model, to express descriptions and links as statements about *resources* such as people, objects, documents or concepts. Each statement is a *triple* with a *subject* (what is described), a *predicate* (the property or relationship) and an *object* (what it relates to, or a value). [RDF Primer](https://www.w3.org/TR/rdf11-primer/)
@@ -149,9 +144,7 @@ The material pattern matches the language-tagged value `"steel"@en`. If another 
 (shacl-basics)=
 ## Validate RDF with SHACL
 
-*SHACL* (Shapes Constraint Language) is a W3C standard for checking whether an RDF graph meets chosen requirements. These requirements are written in RDF as *shapes*. In this example, the bicycle graph above is the *data graph*, and the Turtle block below is the *shapes graph*. A validator uses both graphs and reports whether the data meets the requirements. [SHACL specification](https://www.w3.org/TR/shacl/)
-
-For an inventory review that needs recorded materials, we can require each Frame to have at least one `hasMaterial` value. This *property shape* expresses that requirement. The `sh:` prefix is for SHACL terms. We use `shape:` to write our shape's IRI as `shape:FrameMaterial`.
+For the inventory review, the team needs at least one material value recorded for each frame. *SHACL* (Shapes Constraint Language) is a W3C standard for checking RDF graphs against requirements like this. We express the requirement in RDF as a *shape*. A validator checks the bicycle graph (the *data graph*) against the *shapes graph* below and produces a validation report. [SHACL specification](https://www.w3.org/TR/shacl/)
 
 ```turtle
 @prefix def: <https://w3id.org/bicycle-ontology/def/> .
@@ -164,40 +157,45 @@ shape:FrameMaterial a sh:PropertyShape ;
     sh:minCount 1 .
 ```
 
-`sh:targetClass` selects Frame instances, `sh:path` names the property to check and `sh:minCount 1` requires at least one recorded value. [Property shapes](https://www.w3.org/TR/shacl/#property-shapes), [minimum count](https://www.w3.org/TR/shacl/#MinCountConstraintComponent)
+The *property shape* is named `shape:FrameMaterial`, using `shape:` to shorten its IRI. The terms with the `sh:` prefix describe the check. `sh:targetClass` selects instances of Frame. For each frame, `sh:path` identifies `def:hasMaterial` as the property to check, and `sh:minCount 1` requires at least one value for it. [Property shapes](https://www.w3.org/TR/shacl/#property-shapes), [minimum count](https://www.w3.org/TR/shacl/#MinCountConstraintComponent)
 
-The bicycle graph conforms because F001 has a recorded material. If that statement were removed, the report would flag F001 for having no `hasMaterial` value.
+F001 is the only Frame in the bicycle graph. It has a recorded material, so the graph conforms to the shape. If we removed the material statement, the frame's material would be unknown from this graph, as in the example in Chapter 1. The validation report would flag F001 because the inventory check requires a recorded `def:hasMaterial` value.
 
-The data graph can also be an ontology: a shape could check that its classes have labels. SHACL can therefore check chosen requirements for both ontology descriptions and instance data. [Data graphs](https://www.w3.org/TR/shacl/#data-graph)
+The same process applies when the data graph is an ontology expressed in RDF. For example, a shape can check that each class in the ontology has a label. [Data graphs](https://www.w3.org/TR/shacl/#data-graph)
 
 ## Publishing Linked Data
 
-Our Turtle file already expresses RDF. Publishing the graph as Linked Data also involves making its resource IRIs *dereferenceable*: looking one up retrieves a description of what it identifies. A Web page (a *landing page*) provides a readable description for people; RDF provides it for applications. The description of B001 can link to F001, whose description gives the frame's material; links can also lead to other datasets. [Cool URIs](https://www.w3.org/TR/cooluris/#semweb)
+Our Turtle file already expresses RDF. Publishing the graph as Linked Data also involves making its resource IRIs *dereferenceable*: looking one up retrieves a description of what it identifies. People can read the resource's description on a Web page called a *landing page*. Applications can use the RDF version of the description. If we published the bicycle inventory as Linked Data, looking up B001 could return a description that links to F001. Looking up F001 could then show the frame's material. Descriptions can also link to resources in other datasets. [Cool URIs](https://www.w3.org/TR/cooluris/#semweb)
 
-Class and property IRIs work the same way: `def:Bicycle` can lead to its label and relationship to Vehicle. New terms need published descriptions, while existing terms keep their exact IRIs, including `http:` in the `rdfs:` namespace, so that the data continues to identify them. [Publishing vocabularies and ontologies](https://www.w3.org/TR/swbp-vocab-pub/#requirements)
+Publish descriptions for the classes and properties you create so people and applications can find them by looking up their IRIs. For example, looking up the full IRI for `def:Bicycle` can show its label and that Bicycle is a subclass of Vehicle. When you reuse an existing term, use its IRI as published. [Publishing vocabularies and ontologies](https://www.w3.org/TR/swbp-vocab-pub/#requirements)
 
-*Persistent identifiers (PIDs)* are managed to remain usable when descriptions move to another Web address. {cite}`w3c2017dwbp` For example, [w3id](https://w3id.org/) provides stable IRIs under `https://w3id.org/` that redirect to your published descriptions. When the descriptions move, changing the redirect destinations keeps the IRIs usable.
+A *persistent identifier* (PID) is maintained so it continues to identify the same resource over time. A project can maintain a persistent IRI on its own Web domain by keeping the IRI stable and continuing to serve a description when people or applications look it up. {cite}`w3c2017dwbp`
 
-For new IRIs, HTTPS supports secure access, which depends on maintaining a valid certificate for the publishing domain. [HTTPS requirements](https://www.rfc-editor.org/rfc/rfc9110.html#section-4.3.3)
+For `def:Bicycle`, the course uses w3id, a service that redirects requests for the class IRI to the published ontology files. If we switch hosting providers, we can update the redirect to point to the files on the new server. Existing datasets and queries keep using the same class IRI. [w3id](https://w3id.org/)
+
 
 (triple-stores)=
 :::{dropdown} Triple stores and SPARQL endpoints (optional)
 
-The Web server can supply RDF descriptions from static files, such as downloadable Turtle files, or retrieve them from a *triple store*, a database for storing and querying RDF. Researchers can use its query interface; applications can send SPARQL queries over HTTP to its *SPARQL endpoint*. {cite}`w3c2014linkeddata`
+A *triple store* is a database for storing and querying RDF. A Web server can retrieve a resource's description from a triple store when someone looks up its IRI. Server-based triple stores commonly provide a *SPARQL endpoint*, a Web address where applications can send queries and receive the results. {cite}`w3c2014linkeddata`
 
-Options include [QLever](https://docs.qlever.dev/quickstart/), [Apache Jena Fuseki with TDB](https://jena.apache.org/documentation/fuseki2/fuseki-quick-start.html) and [Eclipse RDF4J Server and Workbench](https://rdf4j.org/documentation/tools/server-workbench/). Follow the chosen application's setup and loading instructions: QLever builds an index from RDF files; Fuseki also offers file uploads.
+Each lab can keep its inventory in its own triple store. If both labs provide SPARQL endpoints, a *federated query* can find bicycles with steel frames in both inventories and combine the results. [SPARQL 1.1 Federated Query](https://www.w3.org/TR/sparql11-federated-query/)
+
+Options include [QLever](https://docs.qlever.dev/quickstart/), [Apache Jena Fuseki](https://jena.apache.org/documentation/fuseki2/fuseki-quick-start.html) and [Eclipse RDF4J Server and Workbench](https://rdf4j.org/documentation/tools/server-workbench/).
 
 :::
 
 ## How Linked Data can support FAIR
 
-The [FAIR principles](https://www.gofair.foundation/fair-principles) aim to make research data and their descriptions (*metadata*) Findable, Accessible, Interoperable and Reusable. {cite}`wilkinson2016fair`
+The [FAIR principles](https://www.gofair.foundation/fair-principles) describe what research data and their descriptions (*metadata*) should enable. They apply across technologies. {cite}`wilkinson2016fair`
 
-| FAIR goal | How Linked Data contributes |
+| FAIR goal | What it means |
 |---|---|
-| Findable | Identifiers and structured metadata help people and applications discover datasets. |
-| Accessible | Looking up Web identifiers retrieves descriptions through HTTP(S). |
-| Interoperable | RDF, shared terms and explicit relationships help applications combine and interpret data. |
-| Reusable | Linked descriptions can record how data were produced and the conditions for reuse. |
+| Findable | People and applications can discover a dataset through searchable metadata and identify it by its persistent identifier. |
+| Accessible | Data and metadata can be retrieved by their identifiers using a standard protocol such as HTTPS. Access to the data can require permission, and the metadata should remain available even if the data are withdrawn. |
+| Interoperable | Applications can interpret and combine data from different sources because they use shared standards and vocabularies and make the relationships between resources explicit. |
+| Reusable | People can judge whether the data suit a new purpose and whether they may reuse them. The metadata explain how the data were produced and what the licence permits. |
 
-FAIR also involves searchable metadata, clear access conditions and a reuse licence.
+Linked Data is one way to support these goals. Its Web identifiers give people and applications a way to look up resources, and RDF lets applications read their descriptions using shared terms and follow links across datasets.
+
+To support FAIR, make the metadata discoverable through a searchable resource such as a catalogue, explain how to access the data and provide a clear reuse licence. RDF metadata can describe the access conditions and link to the licence.
