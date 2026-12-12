@@ -27,7 +27,7 @@ By the end of this chapter, you will be able to:
 Linked Data can be access-controlled. *Linked Open Data* is openly accessible under an open licence. In his 2009 TED talk, Berners-Lee makes the case for publishing and linking open data on the Web, with examples ranging from drug discovery to collaborative mapping. [*The next web*](https://www.ted.com/talks/tim_berners_lee_the_next_web)
 ## RDF: the data model for Linked Data
 
-Linked Data uses RDF, a W3C standard data model, to express descriptions and links as statements about *resources* such as people, objects, documents or concepts. Each statement is a *triple* with a *subject* (what is described), a *predicate* (the property or relationship) and an *object* (what it relates to, or a value). [RDF Primer](https://www.w3.org/TR/rdf11-primer/)
+Linked Data uses RDF, a data model standardised by the W3C, to describe and link *resources* such as people, objects, documents or concepts. Each statement is a *triple* with a *subject* (what is described), a *predicate* (the property or relationship) and an *object* (what it relates to, or a value). [RDF Primer](https://www.w3.org/TR/rdf11-primer/)
 
 In the {ref}`bicycle inventory <running-example>`, B001 is the bicycle and F001 its frame:
 
@@ -46,6 +46,8 @@ RDF uses *IRIs* (Internationalized Resource Identifiers) to name resources, incl
 A *knowledge graph* represents things and their relationships in a graph data model. [Hogan et al., *Knowledge Graphs*](https://www.aidanhogan.com/docs/knowledge-graphs-computing-surveys.pdf) This course focuses on knowledge graphs that use RDF and follow Linked Data principles.
 
 An *RDF graph* is a set of triples. The diagram adds three statements to those in the table: B001 is a Bicycle, F001 is a Frame, and every Bicycle is a Vehicle. The boxes are *nodes* labelled with short resource names. Each arrow points from the subject to the object, and its label names the predicate.
+
+Bicycle and Frame are *classes* that represent kinds of things. B001 is an *instance* of Bicycle, and F001 is an instance of Frame. The *type* arrows in the diagram record these memberships. [RDF types](https://www.w3.org/TR/rdf-schema/#ch_type)
 
 <div role="img" aria-label="B001 has component F001 and has colour blue. F001 has material steel. B001 has type Bicycle and F001 has type Frame. Bicycle is a subclass of Vehicle.">
 
@@ -78,8 +80,6 @@ block-beta
 </div>
 
 To keep the diagram compact, we write the colour and material statements inside the boxes for B001 and F001. In “B001 has colour blue”, “blue” is a text *literal* in the object position of the triple. A literal's *datatype* tells applications how to interpret its written form, for example as text, a number or a date. [RDF literals](https://www.w3.org/TR/rdf11-concepts/#section-Graph-Literal)
-
-Bicycle is a *class* representing a kind of thing. B001 is a particular bicycle, an *instance* of that class. The *type* arrow from B001 to Bicycle records this membership. [RDF types](https://www.w3.org/TR/rdf-schema/#ch_type)
 
 RDF Schema (RDFS) provides terms for describing classes and properties in RDF. One of these is *subclass of*, which OWL also uses when an ontology is expressed in RDF. Since Bicycle is a subclass of Vehicle, every instance of Bicycle is also an instance of Vehicle, including B001. [RDF subclasses](https://www.w3.org/TR/rdf-schema/#ch_subclassof), [OWL 2 mapping to RDF](https://www.w3.org/TR/owl2-mapping-to-rdf/)
 
