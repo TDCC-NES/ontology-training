@@ -37,7 +37,9 @@ In the {ref}`bicycle inventory <running-example>`, B001 is the bicycle and F001 
 | B001 | has colour | “blue” |
 | F001 | has material | “steel” |
 
-RDF uses *IRIs* (Internationalized Resource Identifiers) to name resources. The same IRI identifies the same resource wherever it appears. `B001` and `F001` are local inventory codes. Another lab could use `B001` for a different bicycle. To identify our bicycle and its frame across datasets, we add each code to the project's Web address for identifiers. We use `https://w3id.org/bicycle-ontology/id/B001` for the bicycle and `https://w3id.org/bicycle-ontology/id/F001` for its frame. Properties and classes have IRIs too. [RDF IRIs](https://www.w3.org/TR/rdf11-concepts/#section-IRIs)
+RDF uses *IRIs* (Internationalized Resource Identifiers) to name resources, including individual things, classes and properties. The same IRI identifies the same resource wherever it appears. [RDF IRIs](https://www.w3.org/TR/rdf11-concepts/#section-IRIs)
+
+`B001` and `F001` are local inventory codes. Another lab could use `B001` for a different bicycle. To identify our bicycle and its frame across datasets, we add each code to the project's Web address for identifiers. We use `https://w3id.org/bicycle-ontology/id/B001` for the bicycle and `https://w3id.org/bicycle-ontology/id/F001` for its frame.
 
 ## From statements to knowledge graphs
 
@@ -112,9 +114,9 @@ id:F001 a def:Frame ;
 def:Bicycle rdfs:subClassOf def:Vehicle .
 ```
 
-Turtle uses *prefixes* to shorten IRIs that share the same beginning. The `@prefix` declarations at the top assign a short label to each shared beginning. To expand a *prefixed name*, replace the prefix and its colon with the IRI in the declaration. For example, `id:B001` expands to `https://w3id.org/bicycle-ontology/id/B001`, and `def:Bicycle` expands to `https://w3id.org/bicycle-ontology/def/Bicycle`. Here we use `id:` for individuals, `def:` for classes and properties, and `rdfs:` for RDF Schema terms. [Turtle IRIs](https://www.w3.org/TR/turtle/#sec-iri)
+Turtle uses *prefixes* to shorten IRIs that share the same beginning. An `@prefix` declaration pairs a short label with that beginning. To expand a *prefixed name*, replace the prefix and its colon with the IRI in the declaration. In the predicate position, `a` stands for `rdf:type`. A semicolon carries the subject forward to the next predicate and object, and a full stop ends the group. The same triples describe the same graph in any order. [Turtle IRIs](https://www.w3.org/TR/turtle/#sec-iri), [Turtle predicate lists](https://www.w3.org/TR/turtle/#predicate-lists)
 
-Read `id:B001 a def:Bicycle` as “B001 is a Bicycle”. In Turtle, `a` stands for the predicate `rdf:type`, shown as the *type* arrow in the diagram. A semicolon carries the subject forward to the next predicate and object, so the first group contains three triples about B001. A full stop ends the group. The next group describes F001, and the final triple records the subclass relationship. The same triples describe the same graph in any order. [Turtle predicate lists](https://www.w3.org/TR/turtle/#predicate-lists)
+In the bicycle graph, `id:B001` expands to `https://w3id.org/bicycle-ontology/id/B001` and `def:Bicycle` expands to `https://w3id.org/bicycle-ontology/def/Bicycle`. Here we use `id:` for individuals, `def:` for classes and properties, and `rdfs:` for RDF Schema terms. Read `id:B001 a def:Bicycle` as “B001 is a Bicycle”. This is the *type* arrow in the diagram. The first group records three triples about B001, the next group describes F001, and the final triple records the subclass relationship.
 
 The colour and material names carry the English *language tag*, written `@en` in Turtle. Turtle syntax also distinguishes numbers from text. If we recorded B001's wheel count, `2` would represent an integer that applications can use in calculations. The quoted form `"2"` represents text. [Turtle literals](https://www.w3.org/TR/turtle/#sec-literals)
 
